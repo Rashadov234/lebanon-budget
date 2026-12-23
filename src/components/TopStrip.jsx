@@ -9,7 +9,7 @@ export default function TopStrip() {
   const { pathname, search, hash } = useLocation();
   const other = getLanguage(otherLang);
 
-  // Same page, other language: /en/every-line/ <-> /ar/every-line/
+  // Same page, other language: /en/what-it-buys/ <-> /ar/what-it-buys/
   const target = `/${otherLang}${pathname.slice(lang.length + 1)}${search}${hash}`;
 
   return (

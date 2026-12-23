@@ -22,8 +22,8 @@
     "biggestLines": {
       "path": "/biggest-lines/"
     },
-    "everyLine": {
-      "path": "/every-line/"
+    "whatItBuys": {
+      "path": "/what-it-buys/"
     }
   },
   "shortcuts": [
@@ -36,7 +36,7 @@
       "color": "#0c9fc1"
     },
     {
-      "page": "everyLine",
+      "page": "whatItBuys",
       "color": "#9a89cf"
     }
   ],

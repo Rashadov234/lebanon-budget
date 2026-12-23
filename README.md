@@ -32,12 +32,12 @@ Or, from this folder: `npx vercel`.
 
 ```
 index.html            The only HTML file. Every page is drawn inside it by React Router
-vercel.json           Sends every address to index.html, so /every-line/ etc. load on Vercel
+vercel.json           Sends every address to index.html, so /en/what-it-buys/ etc. load on Vercel
 src/
   main.jsx            Starts the app
   App.jsx             The pages and their addresses
   pages/
-    HomePage.jsx      The main page: hero and the two charts
+    HomePage.jsx      The main page: hero, budget size chart and the budget tree
     SubPage.jsx       Layout of every other page: top bar, breadcrumb bar (back button + path), section
     NotFoundPage.jsx  Shown for any unknown address
   data/               All data and all text, as JSON (see below)
@@ -54,15 +54,15 @@ src/
   sections/           One folder per section, with its own CSS
     Hero/             Title and the cards that open the other pages
     BudgetSize/       How big is the budget? (main page)
-    BalanceScale/     What does it buy? (main page)
+    BalanceScale/     What does it buy? (/what-it-buys/)
     ShareChange/      Whose share grew, and whose shrank? (/share-change/)
     BiggestLines/     Which single lines are the biggest? (/biggest-lines/)
-    BudgetTable/      Every line, every year (/every-line/)
+    BudgetTable/      Every line, every year (main page)
 ```
 
 ### Pages and languages
 
-Every address starts with its language: `/en/every-line/`, `/ar/every-line/`. `/` and old
+Every address starts with its language: `/en/what-it-buys/`, `/ar/what-it-buys/`. `/` and old
 addresses without a language move to English. The switch in the navy bar opens the same page
 in the other language. Arabic pages run right to left; year sequences and chart tracks stay
 left to right, oldest year first (the `ltr` class).

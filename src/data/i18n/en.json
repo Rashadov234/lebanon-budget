@@ -65,9 +65,9 @@
       "title": "The biggest budget lines · Lebanon's budget, charted",
       "description": "The {biggestLineCount} largest lines in Lebanon's state budget, year by year from {firstYear} to {latestYear}."
     },
-    "everyLine": {
-      "title": "Every line, every year · Lebanon's budget, charted",
-      "description": "The full table of Lebanon's state budget: every line in all {budgetCount} budgets from {firstYear} to {latestYear}, searchable in English and Arabic."
+    "whatItBuys": {
+      "title": "What does it buy? · Lebanon's budget, charted",
+      "description": "Weigh two kinds of spending in Lebanon's state budget against each other, year by year from {firstYear} to {latestYear}."
     },
     "notFound": {
       "title": "Page not found · Lebanon's budget, charted",
@@ -86,9 +86,9 @@
         "title": "Top Entities & Figures",
         "text": "The {biggestLineCount} largest lines, ranked, for any year"
       },
-      "everyLine": {
-        "title": "The Budget Tree",
-        "text": "The full table: {lineCount} lines across {budgetCount} budgets"
+      "whatItBuys": {
+        "title": "What Does It Buy?",
+        "text": "Weigh wages, debt, benefits and roads against each other"
       }
     }
   },

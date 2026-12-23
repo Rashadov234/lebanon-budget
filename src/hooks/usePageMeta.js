@@ -6,7 +6,7 @@ import { useI18n } from '../components/I18nProvider.jsx';
  * and starts the page at the top. index.html already carries the English home
  * page's values, for link previews that don't run JavaScript.
  *
- * @param pageKey a key of "pages" in src/data/i18n/*.json, such as "everyLine"
+ * @param pageKey a key of "pages" in src/data/i18n/*.json, such as "whatItBuys"
  */
 export function usePageMeta(pageKey) {
   const { t, values } = useI18n();

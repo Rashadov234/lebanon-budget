@@ -5,15 +5,15 @@ import { DEFAULT_LANGUAGE, isLanguage } from './lib/i18n.js';
 import HomePage from './pages/HomePage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import SubPage from './pages/SubPage.jsx';
+import BalanceScale from './sections/BalanceScale/BalanceScale.jsx';
 import BiggestLines from './sections/BiggestLines/BiggestLines.jsx';
-import BudgetTable from './sections/BudgetTable/BudgetTable.jsx';
 import ShareChange from './sections/ShareChange/ShareChange.jsx';
 
 /** The section each sub page shows, by its key in site.json → pages. */
 const SUB_PAGES = {
   shareChange: ShareChange,
   biggestLines: BiggestLines,
-  everyLine: BudgetTable,
+  whatItBuys: BalanceScale,
 };
 
 /**
@@ -54,6 +54,8 @@ function LanguagePages() {
             }
           />
         ))}
+        {/* The budget tree had its own page here; it now sits on the landing page. */}
+        <Route path="every-line" element={<Navigate to={`/${lang}/`} replace />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </I18nProvider>
