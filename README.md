@@ -83,7 +83,7 @@ animation settings (sizes, speeds, how many rows to show).
 | `lines.json`   | Every budget line: name positions, then one amount per year |
 | `names.json`   | Every name once, as `[englishName, arabicName]` |
 | `dataset.json` | Facts about the data: source, years, official dollar rates, the budget levels, the unit of the amounts |
-| `site.json`    | Site content: each page's address, title and description, the hero shortcut cards, the scale's first comparison, how many lines "biggest lines" ranks |
+| `site.json`    | Site content: each page's address, title and description, the hero shortcut cards and their button label, the scale's first comparison, how many lines "biggest lines" ranks |
 
 To keep `lines.json` small, names are stored once and lines refer to them by position:
 

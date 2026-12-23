@@ -25,26 +25,24 @@
       "description": "This page does not exist."
     }
   },
+  "shortcutAction": "Open page",
   "shortcuts": [
     {
       "href": "/share-change/",
-      "title": "Whose share grew?",
+      "title": "Budget Across The Largest Administrations",
       "text": "Compare any two years, administration by administration",
-      "action": "Compare",
       "color": "#c25b5b"
     },
     {
       "href": "/biggest-lines/",
-      "title": "Which lines are the biggest?",
+      "title": "Top Entities & Figures",
       "text": "The {biggestLineCount} largest lines, ranked, for any year",
-      "action": "Rank",
       "color": "#0c9fc1"
     },
     {
       "href": "/every-line/",
-      "title": "Every line, every year",
+      "title": "The Budget Tree",
       "text": "The full table: {lineCount} lines across {budgetCount} budgets",
-      "action": "Browse",
       "color": "#9a89cf"
     }
   ],

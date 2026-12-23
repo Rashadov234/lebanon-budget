@@ -17,11 +17,11 @@ export default function Hero() {
           </div>
 
           <nav className="hero__shortcuts">
-            {site.shortcuts.map(({ href, title, text, action, color }) => (
+            {site.shortcuts.map(({ href, title, text, color }) => (
               <Link key={href} className="shortcut" to={href} style={{ '--shortcut-color': color }}>
                 <span className="shortcut__title">{title}</span>
                 <span className="shortcut__text">{fillSiteText(text)}</span>
-                <span className="shortcut__action">{action}</span>
+                <span className="shortcut__action">{site.shortcutAction}</span>
               </Link>
             ))}
           </nav>
