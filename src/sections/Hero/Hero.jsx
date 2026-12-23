@@ -14,10 +14,6 @@ export default function Hero() {
         <div className="container hero__content">
           <div>
             <h1 className="hero__title">Where Lebanon’s public money goes, {YEAR_RANGE}</h1>
-            <p className="hero__text">
-              Four questions about the state budget, each with its own chart, and the full table to
-              check them against.
-            </p>
           </div>
 
           <nav className="hero__shortcuts">

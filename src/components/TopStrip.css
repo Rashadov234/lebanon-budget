@@ -1,17 +1,29 @@
+/* Same size as the register site's strip: 28px high, links as small pills */
 .top-strip {
+  height: 28px;
   background: var(--navy);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
 }
 
 .top-strip__content {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 12px;
-  padding-block: 5px;
+  height: 100%;
 }
 
 .top-strip a {
+  padding: 4px 10px;
+  border-radius: 999px;
   color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.top-strip a:hover,
+.top-strip a:focus-visible {
+  background: rgb(255 255 255 / 0.16);
 }
