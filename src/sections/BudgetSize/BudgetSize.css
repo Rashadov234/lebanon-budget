@@ -2,16 +2,22 @@
   padding: 18px 16px 12px;
 }
 
-.budget-size__legend {
+/* Legend for the shown currency, and the switch */
+.budget-size__controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 22px;
+  gap: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: 10px;
+}
+
+.budget-size__legend {
   font-size: 14px;
   font-weight: 700;
 }
 
-.budget-size__legend span::before {
+.budget-size__legend::before {
   content: '';
   display: inline-block;
   width: 11px;
@@ -40,11 +46,11 @@
   min-width: 640px;
 }
 
-/* One year: lira bar on top, the year in the middle, dollar bar below */
+/* One year: the bar with its amount, standing on the year */
 .year-column {
   display: grid;
-  grid-template-rows: 200px 54px 200px;
-  padding: 0 0 6px;
+  grid-template-rows: 260px 54px;
+  padding: 0;
   border: 0;
   border-radius: 12px;
   background: none;
@@ -60,21 +66,20 @@
   background: var(--teal-soft);
 }
 
-.year-column__lbp,
-.year-column__year,
-.year-column__usd {
+.year-column__amount,
+.year-column__year {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.year-column__lbp {
+.year-column__amount {
   justify-content: flex-end;
 }
 
 .year-column__year {
   justify-content: center;
-  border-block: 1px solid var(--line-strong);
+  border-top: 1px solid var(--line-strong);
   font-size: 17px;
   font-weight: 800;
   line-height: 1.2;
@@ -91,16 +96,17 @@
   display: block;
   width: 62%;
   min-height: 3px;
+  margin-top: 4px;
+  border-radius: 6px 6px 0 0;
+  transition: height 0.4s ease;
 }
 
-.year-column__lbp .year-column__bar {
-  border-radius: 6px 6px 0 0;
+.year-column__bar--lbp {
   background: linear-gradient(#0c9fc1, #1f6286);
 }
 
-.year-column__usd .year-column__bar {
-  border-radius: 0 0 6px 6px;
-  background: linear-gradient(#f59e0b, #f8c46b);
+.year-column__bar--usd {
+  background: linear-gradient(#f59e0b, #e08a06);
 }
 
 .year-column--empty .year-column__year {
@@ -118,7 +124,7 @@
     padding-inline: 8px;
   }
 
-  .budget-size__legend {
+  .budget-size__controls {
     padding-inline: 8px;
   }
 

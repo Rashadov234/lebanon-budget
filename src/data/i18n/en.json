@@ -98,8 +98,8 @@
     "link": "Go to the overview"
   },
   "budgetSize": {
-    "title": "How big is the budget? Far more lira, far fewer dollars",
-    "intro": "The same {budgetCount} budgets counted twice. Lira rises above the line, and what it is worth in dollars hangs below. Click a year to read it.",
+    "title": "How big is the budget?",
+    "intro": "The {budgetCount} budgets side by side, in dollars at each year’s official rate or in lira. Click a year to read it.",
     "legendLbp": "In lira",
     "legendUsd": "In dollars, at that year’s official rate",
     "noData": "no data",
