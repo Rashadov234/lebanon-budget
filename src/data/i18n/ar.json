@@ -13,7 +13,8 @@
     "overShare": "أكثر من 99%",
     "underShare": "أقل من 0.1%",
     "numberWords": [],
-    "quote": "«{text}»"
+    "quote": "«{text}»",
+    "stackChartUnits": true
   },
   "common": {
     "switchLanguage": "اقرأ هذه الصفحة بالـ{language}",
@@ -162,6 +163,7 @@
       "الفقرة",
       "التفصيل"
     ],
-    "changeHeader": "Δ {from}←{to}"
+    "changeHeader": "Δ {from}←{to}",
+    "swipeHint": "اسحب الجدول جانبيًا لرؤية كل السنوات."
   }
 }

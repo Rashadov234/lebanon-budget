@@ -63,7 +63,9 @@ export default function ShareRow({ row, axis }) {
         </span>
       </div>
 
-      <span className="share-row__change">{formatChange(change)}</span>
+      <span className="share-row__change">
+        <bdi dir="ltr">{formatChange(change)}</bdi>
+      </span>
     </div>
   );
 }

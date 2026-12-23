@@ -327,3 +327,15 @@
     box-shadow: -1px 0 0 var(--line-strong);
   }
 }
+
+/* Phones only: the years don't fit, so say that the table scrolls */
+.budget-table__swipe {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .budget-table__swipe {
+    display: block;
+    padding: 0 16px 10px;
+  }
+}

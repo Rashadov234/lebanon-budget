@@ -98,18 +98,89 @@
   background: var(--tint);
 }
 
-/* Small screens: drop the bar column's minimum and tighten spacing */
-@media (max-width: 700px) {
-  .lines-table th,
-  .lines-table td {
-    padding: 8px;
+/*
+ * Phones: each row becomes a card. The name and its path get the full width,
+ * the amount and share sit at the end, and the bar runs under the name.
+ *
+ *   1  Retirement pensions                     $831M
+ *      Common expenses › Retirement pensions…    14%
+ *      ████████████████████████
+ */
+@media (max-width: 640px) {
+  .lines-table,
+  .lines-table tbody,
+  .lines-table tfoot {
+    display: block;
+  }
+
+  .lines-table thead {
+    display: none;
+  }
+
+  .lines-table tr {
+    display: grid;
+    grid-template-areas:
+      'rank line amount'
+      'rank line share'
+      'rank bar bar';
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .lines-table tfoot tr {
+    border-bottom: 0;
+    background: var(--tint);
+  }
+
+  .lines-table td,
+  .lines-table th:last-child,
+  .lines-table td:last-child {
+    display: block;
+    padding: 0 !important;
+    border: 0;
+    background: none !important;
+  }
+
+  .lines-table__rank {
+    grid-area: rank;
+    width: auto;
+    font-size: 15px;
+    text-align: start !important;
+  }
+
+  .lines-table__line {
+    grid-area: line;
+  }
+
+  .lines-table__amount {
+    grid-area: amount;
+  }
+
+  .lines-table__share {
+    grid-area: share;
+    align-self: start;
+    font-size: 14px;
   }
 
   .lines-table__bar-cell {
-    min-width: 80px;
+    grid-area: bar;
+    width: auto;
+    min-width: 0;
+    margin-top: 8px;
+  }
+
+  .lines-table__track {
+    height: 10px;
   }
 
   .lines-table__name {
-    font-size: 14px;
+    font-size: 15px;
+  }
+
+  .lines-table__path {
+    font-size: 12.5px;
   }
 }

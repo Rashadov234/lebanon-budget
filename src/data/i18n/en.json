@@ -35,7 +35,8 @@
       "nineteen",
       "twenty"
     ],
-    "quote": "“{text}”"
+    "quote": "“{text}”",
+    "stackChartUnits": false
   },
   "common": {
     "switchLanguage": "Read this page in {language}",
@@ -177,6 +178,7 @@
       "Paragraph",
       "Detail"
     ],
-    "changeHeader": "Δ {from}→{to}"
+    "changeHeader": "Δ {from}→{to}",
+    "swipeHint": "Swipe the table sideways to see every year."
   }
 }

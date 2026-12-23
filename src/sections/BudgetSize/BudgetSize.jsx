@@ -108,7 +108,7 @@ function YearColumn({ yearIndex, isSelected, onSelect }) {
       onClick={onSelect}
     >
       <span className="year-column__lbp">
-        <span className="year-column__value">{f.money(lbp, LBP)}</span>
+        <ChartAmount value={lbp} currency={LBP} />
         <span
           className="year-column__bar"
           style={{ height: (lbp / largestLbp) * MAX_BAR_HEIGHT }}
@@ -120,7 +120,7 @@ function YearColumn({ yearIndex, isSelected, onSelect }) {
           className="year-column__bar"
           style={{ height: (usd / largestUsd) * MAX_BAR_HEIGHT }}
         />
-        <span className="year-column__value">{f.billions(usd, USD)}</span>
+        <ChartAmount value={usd} currency={USD} billionsOnly />
       </span>
     </button>
   );
@@ -137,5 +137,26 @@ function EmptyYearColumn({ year }) {
       </span>
       <span />
     </div>
+  );
+}
+
+/**
+ * An amount over a column. Arabic unit words ("تريليون") are wider than the
+ * column, so there the unit goes on its own line under the number.
+ */
+function ChartAmount({ value, currency, billionsOnly = false }) {
+  const { f } = useI18n();
+
+  if (!f.stacksChartUnits) {
+    const text = billionsOnly ? f.billions(value, currency) : f.money(value, currency);
+    return <span className="year-column__value">{text}</span>;
+  }
+
+  const { number, unit } = f.moneyParts(value, currency, billionsOnly);
+  return (
+    <span className="year-column__value year-column__value--stacked">
+      <span dir="ltr">{number}</span>
+      {unit && <small dir="rtl">{unit}</small>}
+    </span>
   );
 }

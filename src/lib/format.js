@@ -21,6 +21,17 @@ function formatShortNumber(value) {
   return formatNumber(value, value < 100 ? 1 : 0);
 }
 
+/** Picks the unit for a short amount: 26.1e12 LBP -> ["26.1", "T"]. */
+function shortAmount(value, currency) {
+  if (!value) return ['0', ''];
+  // The limits sit just under each unit so that 999.96M shows as 1.00B, not 1,000M.
+  if (value >= 999.95e9 && currency === LBP) return [formatNumber(value / 1e12, 1), 'T'];
+  if (value >= 999.5e6) return [formatNumber(value / 1e9, currency === LBP ? 1 : 2), 'B'];
+  if (value >= 999.5e3) return [formatShortNumber(value / 1e6), 'M'];
+  if (value >= 1e3) return [formatShortNumber(value / 1e3), 'K'];
+  return [formatNumber(value), ''];
+}
+
 /**
  * Formatting for one language. `words` is the "format" part of that
  * language's file in src/data/i18n/: unit names, money patterns and the like.
@@ -36,21 +47,26 @@ export function createFormat(words) {
     number: formatNumber,
 
     /** Short amount for charts: "$1.23B", "$831M", "547.6T". LBP has no symbol. */
-    money(value, currency) {
-      if (!value) return money('0', '', currency);
-
-      // The limits sit just under each unit so that 999.96M shows as 1.00B, not 1,000M.
-      if (value >= 999.95e9 && currency === LBP) return money(formatNumber(value / 1e12, 1), 'T', currency);
-      if (value >= 999.5e6) {
-        return money(formatNumber(value / 1e9, currency === LBP ? 1 : 2), 'B', currency);
-      }
-      if (value >= 999.5e3) return money(formatShortNumber(value / 1e6), 'M', currency);
-      if (value >= 1e3) return money(formatShortNumber(value / 1e3), 'K', currency);
-      return money(formatNumber(value), '', currency);
-    },
+    money: (value, currency) => money(...shortAmount(value, currency), currency),
 
     /** Billions with one decimal: "$5.1B". */
     billions: (value, currency) => money(formatNumber(value / 1e9, 1), 'B', currency),
+
+    /**
+     * The same short amount in two parts, for narrow chart labels that put the
+     * unit under the number: { number: "26.1", unit: "تريليون" }. The unit
+     * part includes the currency symbol where the language writes one.
+     */
+    moneyParts(value, currency, billionsOnly = false) {
+      const [number, unit] = billionsOnly
+        ? [formatNumber(value / 1e9, 1), 'B']
+        : shortAmount(value, currency);
+      const rest = fillTemplate(words.money[currency], { number: unit ? units[unit] : '' });
+      return { number, unit: rest.trim() };
+    },
+
+    /** Whether chart labels put the unit on its own line (long unit words, as in Arabic). */
+    stacksChartUnits: Boolean(words.stackChartUnits),
 
     /** Amount for the full table, with the same rounding as Gherbal's own table. */
     tableMoney(value, currency) {

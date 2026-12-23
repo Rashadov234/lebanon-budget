@@ -67,7 +67,7 @@ export default function BiggestLines() {
               return (
                 <tr key={line.id}>
                   <td className="lines-table__rank">{index + 1}</td>
-                  <td>
+                  <td className="lines-table__line">
                     <div className="lines-table__name" title={otherName(name)}>
                       {pickName(name)}
                     </div>
@@ -84,7 +84,7 @@ export default function BiggestLines() {
                     </div>
                   </td>
                   <td className="lines-table__num lines-table__amount">{formatAmount(amount)}</td>
-                  <td className="lines-table__num">{f.share(amount / yearTotal)}</td>
+                  <td className="lines-table__num lines-table__share">{f.share(amount / yearTotal)}</td>
                 </tr>
               );
             })}
@@ -93,7 +93,7 @@ export default function BiggestLines() {
           <tfoot>
             <tr>
               <td className="lines-table__rank" />
-              <td colSpan={2}>
+              <td className="lines-table__line" colSpan={2}>
                 <div className="lines-table__name">{t('biggestLines.others')}</div>
                 <div className="lines-table__path">
                   {t('biggestLines.othersCount', {
@@ -105,7 +105,9 @@ export default function BiggestLines() {
               <td className="lines-table__num lines-table__amount">
                 {formatAmount(yearTotal - listedTotal)}
               </td>
-              <td className="lines-table__num">{f.share((yearTotal - listedTotal) / yearTotal)}</td>
+              <td className="lines-table__num lines-table__share">
+                {f.share((yearTotal - listedTotal) / yearTotal)}
+              </td>
             </tr>
           </tfoot>
         </table>

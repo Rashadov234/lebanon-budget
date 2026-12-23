@@ -194,3 +194,11 @@ main.container {
 .ltr {
   direction: ltr;
 }
+
+[dir='ltr'] .other-language {
+  text-align: left;
+}
+
+[dir='rtl'] .other-language {
+  text-align: right;
+}

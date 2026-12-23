@@ -71,6 +71,16 @@ export default function BalanceScale() {
           rightAmount={formatAmount(right.amounts[yearIndex])}
         />
 
+        {/* Shown on phones only, where the amounts on the pans are too small to read. */}
+        <div className="balance__readout ltr" aria-hidden="true">
+          <span className="balance__readout-left">
+            {formatAmount(left.amounts[yearIndex])} · {f.share(left.amounts[yearIndex] / yearTotals[yearIndex])}
+          </span>
+          <span className="balance__readout-right">
+            {formatAmount(right.amounts[yearIndex])} · {f.share(right.amounts[yearIndex] / yearTotals[yearIndex])}
+          </span>
+        </div>
+
         <p className="balance__verdict" aria-live="polite">
           {describeBalance(left, right, yearIndex, formatAmount, i18n)}
         </p>

@@ -73,3 +73,14 @@
 .crumbs + main > section:first-child {
   padding-top: 40px;
 }
+
+@media (max-width: 560px) {
+  .crumbs ol {
+    display: block;
+    line-height: 1.5;
+  }
+
+  .crumbs li {
+    display: inline;
+  }
+}

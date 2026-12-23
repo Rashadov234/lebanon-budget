@@ -5,7 +5,7 @@ export default function ChangeBadge({ percent }) {
   const arrow = { up: '▲', down: '▼', same: '' }[direction];
 
   return (
-    <span className={`change-badge change-badge--${direction}`}>
+    <span className={`change-badge change-badge--${direction}`} dir="ltr">
       {`${arrow}${formatNumber(Math.abs(percent))}%`}
     </span>
   );

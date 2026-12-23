@@ -145,3 +145,16 @@
     width: 74%;
   }
 }
+
+/* Number on top, unit word underneath (Arabic) */
+.year-column__value--stacked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+}
+
+.year-column__value--stacked small {
+  font-size: 0.8em;
+  font-weight: 700;
+}

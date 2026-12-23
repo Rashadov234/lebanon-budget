@@ -102,6 +102,8 @@ export default function BudgetTable() {
 
         {!query && <Breadcrumbs ref={breadcrumbsRef} node={openNode} onOpen={openLine} />}
 
+        <p className="note budget-table__swipe">{t('budgetTable.swipeHint')}</p>
+
         <div className="scroll-x" ref={tableRef} tabIndex={0} role="region" aria-label={t('budgetTable.tableLabel')}>
           {query ? (
             results.length > 0 && <SearchResults results={results} currency={currency} />

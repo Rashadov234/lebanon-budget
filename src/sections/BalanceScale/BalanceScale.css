@@ -12,7 +12,7 @@
 
 @media (max-width: 560px) {
   .balance__selects {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .balance__selects .currency-switch {
@@ -112,4 +112,48 @@
 
 [dir='rtl'] .balance__selects > * {
   direction: rtl;
+}
+
+/*
+ * Phones: the drawing shrinks to a third of its size, so the amounts written
+ * on the pans would be too small to read. They show under the scale instead,
+ * left pan on the left, in each pan's colour.
+ */
+.balance__readout {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .scale-drawing text {
+    display: none;
+  }
+
+  .balance__readout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 4px 0 14px;
+  }
+
+  .balance__readout > span {
+    padding: 8px 10px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  [dir='rtl'] .balance__readout > span {
+    direction: rtl;
+  }
+
+  .balance__readout-left {
+    background: #0a7f9c;
+  }
+
+  .balance__readout-right {
+    background: #c25b5b;
+  }
 }
