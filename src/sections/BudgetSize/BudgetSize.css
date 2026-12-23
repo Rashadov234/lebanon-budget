@@ -1,0 +1,147 @@
+.budget-size {
+  padding: 18px 16px 12px;
+}
+
+.budget-size__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.budget-size__legend span::before {
+  content: '';
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 7px;
+  border-radius: 50%;
+}
+
+.legend-lbp::before {
+  background: #0c9fc1;
+}
+
+.legend-usd::before {
+  background: #f59e0b;
+}
+
+.budget-size__finding {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.year-columns {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 640px;
+}
+
+/* One year: lira bar on top, the year in the middle, dollar bar below */
+.year-column {
+  display: grid;
+  grid-template-rows: 200px 54px 200px;
+  padding: 0 0 6px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  text-align: center;
+  transition: background 0.25s;
+}
+
+.year-column:not(.year-column--empty):hover {
+  background: var(--tint);
+}
+
+.year-column.is-selected {
+  background: var(--teal-soft);
+}
+
+.year-column__lbp,
+.year-column__year,
+.year-column__usd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.year-column__lbp {
+  justify-content: flex-end;
+}
+
+.year-column__year {
+  justify-content: center;
+  border-block: 1px solid var(--line-strong);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.year-column__value {
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.year-column__bar {
+  display: block;
+  width: 62%;
+  min-height: 3px;
+}
+
+.year-column__lbp .year-column__bar {
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(#0c9fc1, #1f6286);
+}
+
+.year-column__usd .year-column__bar {
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(#f59e0b, #f8c46b);
+}
+
+.year-column--empty .year-column__year {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.year-column small {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+@media (max-width: 620px) {
+  .budget-size {
+    padding-inline: 8px;
+  }
+
+  .budget-size__legend {
+    padding-inline: 8px;
+  }
+
+  .year-columns {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .year-column--empty {
+    display: none;
+  }
+
+  .year-column__value {
+    font-size: 11.5px;
+    letter-spacing: -0.4px;
+  }
+
+  .year-column__year {
+    font-size: 14px;
+  }
+
+  .year-column__bar {
+    width: 74%;
+  }
+}

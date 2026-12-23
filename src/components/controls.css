@@ -1,0 +1,57 @@
+/* Row that holds a chart's own controls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.year-picker {
+  display: flex;
+  gap: 6px;
+  max-width: 100%;
+  padding: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.year-picker .pill {
+  flex: none;
+  padding: 5px 14px;
+}
+
+.currency-switch {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.currency-switch button {
+  min-height: 38px;
+  padding: 4px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.currency-switch button.is-selected {
+  background: var(--gradient-button);
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .year-picker {
+    gap: 5px;
+  }
+
+  .year-picker .pill {
+    padding: 5px 11px;
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,301 @@
+.budget-table {
+  overflow: hidden;
+}
+
+.budget-table__note {
+  padding: 12px 16px;
+}
+
+/* Controls above the table */
+.table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  padding: 16px;
+}
+
+.table-controls label,
+.table-controls__label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.table-controls .currency-switch {
+  width: fit-content;
+}
+
+.table-controls__search {
+  flex: 1 1 220px;
+}
+
+.table-controls input,
+.table-controls select {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 16px;
+}
+
+.table-controls select {
+  width: 104px;
+}
+
+/* Path to the open line */
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+  align-items: center;
+  padding: 0 16px 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.breadcrumbs button {
+  border: 0;
+  font-weight: 700;
+  text-align: left;
+}
+
+.breadcrumbs button:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs__current,
+.breadcrumbs__link {
+  padding: 6px 4px;
+}
+
+.breadcrumbs__link {
+  background: none;
+  color: var(--teal-dark);
+}
+
+.breadcrumbs__back {
+  margin-right: 8px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: var(--teal-dark);
+  color: #fff;
+}
+
+/* Table, shared by the tree and the search results */
+.data-table {
+  width: 100%;
+  min-width: 1060px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th {
+  padding: 4px 8px;
+  border-block: 1px solid var(--line-strong);
+  background: #f3f8fa;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.data-table th:first-child,
+.data-table td:first-child {
+  padding-left: 16px;
+  text-align: left;
+}
+
+.data-table th:last-child,
+.data-table td:last-child {
+  padding-right: 16px;
+}
+
+.data-table td:first-child {
+  position: relative;
+  width: 290px;
+  min-width: 200px;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.data-table .data-table__total td {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 800;
+}
+
+/* Tree: sortable headers */
+.data-table th button {
+  min-height: 40px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.data-table th button:hover,
+.data-table th[aria-sort] button {
+  color: var(--teal-dark);
+}
+
+/* Tree: rows */
+.data-table__name-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, rgb(12 159 193 / 0.24), rgb(12 159 193 / 0.06));
+}
+
+.data-table__name {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.data-table__name button {
+  all: unset;
+  cursor: pointer;
+}
+
+/* A line at the deepest level, with nothing left to open */
+.data-table__last-level {
+  font-weight: 900;
+}
+
+.data-table__name button:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.data-table__arrow {
+  margin-left: auto;
+  color: var(--teal);
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.data-table .can-open {
+  cursor: pointer;
+}
+
+.data-table .can-open:hover td {
+  background: var(--teal-soft);
+}
+
+.can-open:hover .data-table__arrow {
+  transform: translateX(4px);
+}
+
+.data-table .is-highlighted {
+  color: var(--teal-dark);
+  font-weight: 800;
+}
+
+.data-table.is-entering tbody tr {
+  animation: slide-row-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--delay-step, 0) * 22ms);
+}
+
+@keyframes slide-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+
+.change-badge {
+  padding: 1px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.change-badge--up {
+  background: #e7f8ee;
+  color: #23754b;
+}
+
+.change-badge--down {
+  background: #fdeeee;
+  color: #a94444;
+}
+
+.change-badge--same {
+  background: var(--line);
+  color: var(--text-body);
+}
+
+/* Search results */
+.data-table--search td:first-child {
+  width: 46%;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 400;
+}
+
+.data-table--search .data-table__total td:first-child {
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.data-table__match {
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .table-controls__search {
+    flex-basis: 100%;
+  }
+
+  .table-controls__year {
+    flex: 1 1 28%;
+  }
+
+  .table-controls select {
+    width: 100%;
+    padding-inline: 8px;
+  }
+
+  .data-table--tree {
+    min-width: 920px;
+  }
+
+  .data-table--search {
+    min-width: 1100px;
+  }
+
+  /* Keep the names in place while the years scroll sideways */
+  .data-table--tree th:first-child,
+  .data-table--tree td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 168px;
+    min-width: 168px;
+    box-shadow: 1px 0 0 var(--line-strong);
+  }
+}

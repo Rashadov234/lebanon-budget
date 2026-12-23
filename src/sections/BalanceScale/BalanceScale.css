@@ -1,0 +1,100 @@
+.balance {
+  padding: 16px;
+}
+
+.balance__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.balance__selects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.balance__selects label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.balance__selects select {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 16px;
+}
+
+.balance__verdict {
+  min-height: 2.8em;
+  color: var(--text);
+  font-size: clamp(19px, 2.4vw, 24px);
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.scale-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+}
+
+.coin {
+  animation: drop-coin 0.5s ease-in both;
+}
+
+@keyframes drop-coin {
+  from {
+    opacity: 0;
+    transform: translateY(-70px);
+  }
+}
+
+.year-track {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.year-track button {
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.year-track button:hover {
+  background: var(--tint);
+}
+
+.year-track button.is-selected {
+  background: var(--teal-soft);
+}
+
+.year-track__bar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  margin-bottom: 4px;
+  overflow: hidden;
+  border-radius: 7px;
+}
+
+.year-track__left {
+  background: var(--teal);
+}
+
+.year-track__right {
+  background: var(--red-light);
+}
