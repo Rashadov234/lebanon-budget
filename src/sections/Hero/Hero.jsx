@@ -17,6 +17,13 @@ const SHORTCUTS = [
     color: '#c25b5b',
   },
   {
+    href: '/biggest-lines/',
+    title: 'Which lines are the biggest?',
+    text: 'The fifteen largest lines, ranked, for any year',
+    action: 'Rank',
+    color: '#e0a43a',
+  },
+  {
     href: '#find',
     title: 'Every line, every year',
     text: 'The full table: 4,291 lines across eight budgets',

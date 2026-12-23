@@ -49,7 +49,7 @@ src/
     BudgetSize/       How big is the budget?
     ShareChange/      Whose share grew, and whose shrank?
     BalanceScale/     What does it buy?
-    BiggestLines/     Which single lines are the biggest? (own page, linked from the main page)
+    BiggestLines/     Which single lines are the biggest? (own page, linked from the hero)
     BudgetTable/      Every line, every year
     Footer/           Source and notes
 ```
