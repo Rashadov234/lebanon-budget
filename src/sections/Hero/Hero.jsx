@@ -1,7 +1,6 @@
 import { Link } from 'react-router';
 import TopStrip from '../../components/TopStrip.jsx';
 import site from '../../data/site.json' with { type: 'json' };
-import { YEAR_RANGE } from '../../lib/constants.js';
 import { fillSiteText } from '../../lib/templateValues.js';
 import './Hero.css';
 
@@ -13,7 +12,7 @@ export default function Hero() {
       <header className="hero">
         <div className="container hero__content">
           <div>
-            <h1 className="hero__title">Where Lebanon’s public money goes, {YEAR_RANGE}</h1>
+            <h1 className="hero__title">{site.heroTitle}</h1>
           </div>
 
           <nav className="hero__shortcuts">

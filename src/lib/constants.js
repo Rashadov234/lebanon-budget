@@ -20,9 +20,6 @@ export const AMOUNT_UNIT_LBP = dataset.amountUnitLbp;
 export const FIRST_YEAR_INDEX = 0;
 export const LATEST_YEAR_INDEX = YEARS.length - 1;
 
-/** "2017–2026" */
-export const YEAR_RANGE = `${YEARS[FIRST_YEAR_INDEX]}–${YEARS[LATEST_YEAR_INDEX]}`;
-
 /** Calendar years between the first and latest budget that have no budget. */
 export const MISSING_YEARS = Array.from(
   { length: YEARS[LATEST_YEAR_INDEX] - YEARS[FIRST_YEAR_INDEX] + 1 },
