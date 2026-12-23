@@ -35,6 +35,7 @@ src/
   main.jsx            Starts the main page
   App.jsx             The order of the sections on the main page
   biggest-lines.jsx   Starts the sub page at /biggest-lines/ (HTML in biggest-lines/index.html)
+  every-line.jsx      Starts the sub page at /every-line/ (HTML in every-line/index.html)
   pages/              Layouts of the sub pages
   data/               The budget data (see below)
   lib/
@@ -50,7 +51,7 @@ src/
     ShareChange/      Whose share grew, and whose shrank?
     BalanceScale/     What does it buy?
     BiggestLines/     Which single lines are the biggest? (own page, linked from the hero)
-    BudgetTable/      Every line, every year
+    BudgetTable/      Every line, every year (own page, linked from the hero)
     Footer/           Source and notes
 ```
 

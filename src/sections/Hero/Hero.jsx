@@ -9,6 +9,13 @@ const SHORTCUTS = [
     action: 'Rank',
     color: '#0c9fc1',
   },
+  {
+    href: '/every-line/',
+    title: 'Every line, every year',
+    text: 'The full table: 4,291 lines across eight budgets',
+    action: 'Browse',
+    color: '#9a89cf',
+  },
 ];
 
 export default function Hero() {
