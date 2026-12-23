@@ -34,11 +34,6 @@
   background: #f59e0b;
 }
 
-.budget-size__finding {
-  margin-top: 14px;
-  text-align: center;
-}
-
 .year-columns {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));

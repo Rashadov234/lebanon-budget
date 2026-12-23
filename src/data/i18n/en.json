@@ -99,19 +99,10 @@
   },
   "budgetSize": {
     "title": "How big is the budget?",
-    "intro": "The {budgetCount} budgets side by side, in dollars at each year’s official rate or in lira. Click a year to read it.",
+    "intro": "The {budgetCount} budgets side by side, in dollars at each year’s official rate or in lira.",
     "legendLbp": "In lira",
     "legendUsd": "In dollars, at that year’s official rate",
-    "noData": "no data",
-    "first": "{year}: the first budget in the data. One dollar was counted as LBP {rate}.",
-    "timesAnd": "{year}: {times} the lira of {firstYear}, and {usd}% of its dollars. One dollar was counted as LBP {rate}.",
-    "timesBut": "{year}: {times} the lira of {firstYear}, but {usd}% of its dollars. One dollar was counted as LBP {rate}.",
-    "percentAnd": "{year}: {lbp}% of the lira of {firstYear}, and {usd}% of its dollars. One dollar was counted as LBP {rate}.",
-    "percentBut": "{year}: {lbp}% of the lira of {firstYear}, but {usd}% of its dollars. One dollar was counted as LBP {rate}.",
-    "times": {
-      "one": "{count} time",
-      "other": "{count} times"
-    }
+    "noData": "no data"
   },
   "balance": {
     "title": "What does it buy?",
