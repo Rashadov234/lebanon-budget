@@ -38,7 +38,7 @@ src/
   App.jsx             The pages and their addresses
   pages/
     HomePage.jsx      The main page: hero and the two charts
-    SubPage.jsx       Layout of every other page: top bar, back link, section
+    SubPage.jsx       Layout of every other page: top bar, breadcrumb bar (back button + path), section
     NotFoundPage.jsx  Shown for any unknown address
   data/               All data and all text, as JSON (see below)
     i18n/             The site's text, one file per language: en.json, ar.json

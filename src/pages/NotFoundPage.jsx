@@ -7,7 +7,7 @@ export default function NotFoundPage() {
   const { t, path } = useI18n();
 
   return (
-    <SubPage pageKey="notFound">
+    <SubPage pageKey="notFound" crumbKey="notFound.title">
       <section>
         <SectionIntro title={t('notFound.title')}>
           {t('notFound.text')} <Link to={path('/')}>{t('notFound.link')}</Link>.

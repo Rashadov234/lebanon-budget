@@ -16,7 +16,6 @@
     "quote": "«{text}»"
   },
   "common": {
-    "backToOverview": "→ العودة إلى الصفحة الرئيسية",
     "switchLanguage": "اقرأ هذه الصفحة بالـ{language}",
     "currencyLabel": "العملة",
     "currencies": {
@@ -25,7 +24,10 @@
     },
     "yearLabel": "السنة",
     "crumbSeparator": "‹",
-    "openArrow": "◂"
+    "openArrow": "◂",
+    "back": "رجوع",
+    "backArrow": "→",
+    "breadcrumb": "مسار التنقل"
   },
   "pages": {
     "home": {

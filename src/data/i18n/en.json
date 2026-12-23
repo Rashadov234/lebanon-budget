@@ -38,7 +38,6 @@
     "quote": "“{text}”"
   },
   "common": {
-    "backToOverview": "← Back to the overview",
     "switchLanguage": "Read this page in {language}",
     "currencyLabel": "Currency",
     "currencies": {
@@ -47,7 +46,10 @@
     },
     "yearLabel": "Year",
     "crumbSeparator": "›",
-    "openArrow": "▸"
+    "openArrow": "▸",
+    "back": "Back",
+    "backArrow": "←",
+    "breadcrumb": "Breadcrumb"
   },
   "pages": {
     "home": {

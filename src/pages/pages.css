@@ -1,16 +1,75 @@
-.back-link {
-  display: inline-block;
-  margin-top: 28px;
-  color: var(--teal-dark);
+/*
+ * Breadcrumb bar under the navy strip on every sub page. Sizes, colours and
+ * spacing follow the register site's (experts-register.vercel.app) exactly.
+ */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.crumbs-back {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 20px;
+  border-radius: 12px;
+  background: var(--teal);
+  box-shadow: 0 4px 12px rgb(12 159 193 / 0.14);
+  color: #fff;
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
+  transition:
+    background 0.2s,
+    transform 0.2s;
 }
 
-.back-link:hover {
+.crumbs-back:hover,
+.crumbs-back:focus-visible {
+  background: var(--teal-dark);
+  transform: translateY(-1px);
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.crumbs li + li::before {
+  content: '›';
+  margin: 0 10px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+[dir='rtl'] .crumbs li + li::before {
+  content: '‹';
+}
+
+.crumbs a:not(.crumbs-back) {
+  color: var(--teal-dark);
+  text-decoration: none;
+}
+
+.crumbs a:not(.crumbs-back):hover {
   text-decoration: underline;
 }
 
-.back-link + section {
-  padding-top: 16px;
+.crumbs [aria-current='page'] {
+  color: var(--text);
+}
+
+/* The page's first section sits 40px under the bar */
+.crumbs + main > section:first-child {
+  padding-top: 40px;
 }
