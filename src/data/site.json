@@ -1,49 +1,42 @@
 {
-  "heroTitle": "The State Budget",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "dir": "ltr"
+    },
+    {
+      "code": "ar",
+      "name": "العربية",
+      "dir": "rtl"
+    }
+  ],
+  "defaultLanguage": "en",
   "pages": {
     "home": {
-      "path": "/",
-      "title": "Lebanon's budget, charted",
-      "description": "Lebanon's state budget from {firstYear} to {latestYear}: how big it is, what it buys, whose share grew, the biggest lines and a searchable table of every line."
+      "path": "/"
     },
     "shareChange": {
-      "path": "/share-change/",
-      "title": "Whose share grew? · Lebanon's budget, charted",
-      "description": "How each administration's share of Lebanon's state budget grew or shrank between any two years from {firstYear} to {latestYear}."
+      "path": "/share-change/"
     },
     "biggestLines": {
-      "path": "/biggest-lines/",
-      "title": "The biggest budget lines · Lebanon's budget, charted",
-      "description": "The {biggestLineCount} largest lines in Lebanon's state budget, year by year from {firstYear} to {latestYear}."
+      "path": "/biggest-lines/"
     },
     "everyLine": {
-      "path": "/every-line/",
-      "title": "Every line, every year · Lebanon's budget, charted",
-      "description": "The full table of Lebanon's state budget: every line in all {budgetCount} budgets from {firstYear} to {latestYear}, searchable in English and Arabic."
-    },
-    "notFound": {
-      "title": "Page not found · Lebanon's budget, charted",
-      "description": "This page does not exist."
+      "path": "/every-line/"
     }
   },
-  "shortcutAction": "Open page",
   "shortcuts": [
     {
-      "href": "/share-change/",
-      "title": "Budget Across The Largest Administrations",
-      "text": "Compare any two years, administration by administration",
+      "page": "shareChange",
       "color": "#c25b5b"
     },
     {
-      "href": "/biggest-lines/",
-      "title": "Top Entities & Figures",
-      "text": "The {biggestLineCount} largest lines, ranked, for any year",
+      "page": "biggestLines",
       "color": "#0c9fc1"
     },
     {
-      "href": "/every-line/",
-      "title": "The Budget Tree",
-      "text": "The full table: {lineCount} lines across {budgetCount} budgets",
+      "page": "everyLine",
       "color": "#9a89cf"
     }
   ],

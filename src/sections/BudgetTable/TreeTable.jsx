@@ -1,5 +1,6 @@
-import { LATEST_YEAR_INDEX, LEVELS, YEARS } from '../../lib/constants.js';
-import { formatNumber, formatTableMoney } from '../../lib/format.js';
+import { useI18n } from '../../components/I18nProvider.jsx';
+import { LATEST_YEAR_INDEX, YEARS } from '../../lib/constants.js';
+import { formatNumber } from '../../lib/format.js';
 import ChangeBadge from './ChangeBadge.jsx';
 import {
   getAncestry,
@@ -25,7 +26,8 @@ export default function TreeTable({
   onSort,
   onOpen,
 }) {
-  const rows = sortNodes(node.children, sort, currency);
+  const { t, f, raw, name } = useI18n();
+  const rows = sortNodes(node.children, sort, currency, name);
   const totals = sumByYear(node.children, currency);
   const largestLatestValue = Math.max(
     1,
@@ -38,13 +40,13 @@ export default function TreeTable({
       <thead>
         <tr>
           <SortableHeader
-            label={LEVELS[depth]}
+            label={raw('budgetTable.levels')[depth]}
             column={NAME_COLUMN}
             sort={sort}
             onSort={onSort}
           />
           <th>{`% ${YEARS[shareYear]}`}</th>
-          <th>{`Δ ${YEARS[changeFrom]}→${YEARS[changeTo]}`}</th>
+          <th>{t('budgetTable.changeHeader', { from: YEARS[changeFrom], to: YEARS[changeTo] })}</th>
           {YEARS.map((year, yearIndex) => (
             <SortableHeader
               key={year}
@@ -59,11 +61,11 @@ export default function TreeTable({
 
       <tbody>
         <tr className="data-table__total">
-          <td>Total</td>
+          <td>{t('budgetTable.total')}</td>
           <td>100%</td>
           <td />
           {totals.map((total, yearIndex) => (
-            <td key={yearIndex}>{formatTableMoney(total, currency)}</td>
+            <td key={yearIndex}>{f.tableMoney(total, currency)}</td>
           ))}
         </tr>
 
@@ -92,11 +94,11 @@ export default function TreeTable({
                 <span className="data-table__name">
                   {canOpen ? (
                     <>
-                      <button type="button">{row.name.en}</button>
-                      <span className="data-table__arrow">▸</span>
+                      <button type="button">{name(row.name)}</button>
+                      <span className="data-table__arrow">{t('common.openArrow')}</span>
                     </>
                   ) : (
-                    <span className="data-table__last-level">{row.name.en}</span>
+                    <span className="data-table__last-level">{name(row.name)}</span>
                   )}
                 </span>
               </td>
@@ -106,7 +108,7 @@ export default function TreeTable({
               </td>
               {YEARS.map((year, yearIndex) => (
                 <td key={year} className={yearIndex === shareYear ? 'is-highlighted' : ''}>
-                  {formatTableMoney(getValue(row, yearIndex, currency), currency)}
+                  {f.tableMoney(getValue(row, yearIndex, currency), currency)}
                 </td>
               ))}
             </tr>

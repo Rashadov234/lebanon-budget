@@ -1,21 +1,21 @@
 import { useEffect } from 'react';
-import site from '../data/site.json' with { type: 'json' };
-import { fillSiteText } from '../lib/templateValues.js';
+import { useI18n } from '../components/I18nProvider.jsx';
 
 /**
- * Sets the tab title and the description for a page from site.json → pages,
- * and starts the page at the top. index.html already carries the home page's
- * values, for link previews that don't run JavaScript.
+ * Sets the tab title and the description for a page, in the page's language,
+ * and starts the page at the top. index.html already carries the English home
+ * page's values, for link previews that don't run JavaScript.
  *
- * @param pageKey a key of site.json → pages, such as "everyLine"
+ * @param pageKey a key of "pages" in src/data/i18n/*.json, such as "everyLine"
  */
 export function usePageMeta(pageKey) {
+  const { t, values } = useI18n();
+
   useEffect(() => {
-    const { title, description } = site.pages[pageKey];
-    document.title = fillSiteText(title);
+    document.title = t(`pages.${pageKey}.title`, values);
     document
       .querySelector('meta[name="description"]')
-      ?.setAttribute('content', fillSiteText(description));
+      ?.setAttribute('content', t(`pages.${pageKey}.description`, values));
     window.scrollTo(0, 0);
-  }, [pageKey]);
+  }, [pageKey, t, values]);
 }

@@ -14,10 +14,11 @@ export function sumByYear(nodes, currency) {
   );
 }
 
-export function sortNodes(nodes, { column, isDescending }, currency) {
+/** `name` picks a node's name in the page's language, so names sort in that language. */
+export function sortNodes(nodes, { column, isDescending }, currency, name) {
   const compare =
     column === NAME_COLUMN
-      ? (a, b) => a.name.en.localeCompare(b.name.en)
+      ? (a, b) => name(a.name).localeCompare(name(b.name))
       : (a, b) => getValue(a, column, currency) - getValue(b, column, currency);
   const direction = isDescending ? -1 : 1;
 

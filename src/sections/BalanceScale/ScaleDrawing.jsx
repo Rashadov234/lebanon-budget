@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { formatShare } from '../../lib/format.js';
+import { useI18n } from '../../components/I18nProvider.jsx';
 import CoinPile from './CoinPile.jsx';
 import { useBalanceMotion } from './useBalanceMotion.js';
 
@@ -16,6 +16,7 @@ function getTilt(leftShare, rightShare) {
 
 /** `leftAmount` and `rightAmount` are ready-formatted text, such as "$1.24B". */
 export default function ScaleDrawing({ leftShare, rightShare, leftAmount, rightAmount, coinsKey }) {
+  const { t } = useI18n();
   const beamRef = useRef(null);
   const leftPanRef = useRef(null);
   const rightPanRef = useRef(null);
@@ -23,7 +24,7 @@ export default function ScaleDrawing({ leftShare, rightShare, leftAmount, rightA
   useBalanceMotion(getTilt(leftShare, rightShare), { beamRef, leftPanRef, rightPanRef });
 
   return (
-    <svg className="scale-drawing" viewBox="0 -22 900 422" role="img" aria-label="Balance scale">
+    <svg className="scale-drawing" viewBox="0 -22 900 422" role="img" aria-label={t('balance.scaleLabel')}>
       {/* Shadow, post and foot */}
       <ellipse cx="450" cy="386" rx="120" ry="8" fill="#e8f4f8" />
       <path d="M442 78 L458 78 L466 372 L434 372Z" fill="#1e3a5f" />
@@ -58,6 +59,7 @@ export default function ScaleDrawing({ leftShare, rightShare, leftAmount, rightA
 
 /** Drawn around its hanging point (0, 0). useBalanceMotion moves it into place. */
 function Pan({ ref, share, amount, coinsKey, panColor, coinColor }) {
+  const { f } = useI18n();
   // One coin per 1% of the budget, and at least one if there is any money.
   const coinCount = share > 0 ? Math.max(1, Math.round(share * 100)) : 0;
 
@@ -74,7 +76,7 @@ function Pan({ ref, share, amount, coinsKey, panColor, coinColor }) {
         fontSize="22"
         fill="#fff"
       >
-        {amount} · {formatShare(share)}
+        {amount} · {f.share(share)}
       </text>
     </g>
   );

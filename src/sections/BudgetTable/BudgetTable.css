@@ -60,7 +60,7 @@
 .breadcrumbs button {
   border: 0;
   font-weight: 700;
-  text-align: left;
+  text-align: start;
 }
 
 .breadcrumbs button:hover {
@@ -78,7 +78,7 @@
 }
 
 .breadcrumbs__back {
-  margin-right: 8px;
+  margin-inline-end: 8px;
   padding: 8px 16px;
   border-radius: 12px;
   background: var(--teal-dark);
@@ -102,7 +102,7 @@
   color: var(--text-muted);
   font-size: 13.5px;
   font-weight: 700;
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
 }
 
@@ -111,15 +111,15 @@
   border-bottom: 1px solid var(--line);
   background: #fff;
   font-weight: 600;
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
   transition: background 0.2s;
 }
 
 .data-table th:first-child,
 .data-table td:first-child {
-  padding-left: 16px;
-  text-align: left;
+  padding-inline-start: 16px;
+  text-align: start;
 }
 
 .data-table th:last-child,
@@ -160,7 +160,8 @@
 /* Tree: rows */
 .data-table__name-bar {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset-block: 0;
+  inset-inline-start: 0;
   background: linear-gradient(90deg, rgb(12 159 193 / 0.24), rgb(12 159 193 / 0.06));
 }
 
@@ -188,7 +189,7 @@
 }
 
 .data-table__arrow {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--teal);
   font-weight: 600;
   transition: transform 0.2s;
@@ -292,10 +293,37 @@
   .data-table--tree th:first-child,
   .data-table--tree td:first-child {
     position: sticky;
-    left: 0;
+    inset-inline-start: 0;
     z-index: 1;
     width: 168px;
     min-width: 168px;
     box-shadow: 1px 0 0 var(--line-strong);
+  }
+}
+
+/* Right to left (Arabic): mirror the sideways movements and the name bar */
+[dir='rtl'] .data-table__name-bar {
+  background: linear-gradient(270deg, rgb(12 159 193 / 0.24), rgb(12 159 193 / 0.06));
+}
+
+[dir='rtl'] .can-open:hover .data-table__arrow {
+  transform: translateX(-4px);
+}
+
+[dir='rtl'] .data-table.is-entering tbody tr {
+  animation-name: slide-row-in-rtl;
+}
+
+@keyframes slide-row-in-rtl {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+}
+
+@media (max-width: 700px) {
+  [dir='rtl'] .data-table--tree th:first-child,
+  [dir='rtl'] .data-table--tree td:first-child {
+    box-shadow: -1px 0 0 var(--line-strong);
   }
 }

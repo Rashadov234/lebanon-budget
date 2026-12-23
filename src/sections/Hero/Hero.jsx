@@ -1,10 +1,12 @@
 import { Link } from 'react-router';
+import { useI18n } from '../../components/I18nProvider.jsx';
 import TopStrip from '../../components/TopStrip.jsx';
 import site from '../../data/site.json' with { type: 'json' };
-import { fillSiteText } from '../../lib/templateValues.js';
 import './Hero.css';
 
 export default function Hero() {
+  const { t, path, values } = useI18n();
+
   return (
     <>
       <TopStrip />
@@ -12,15 +14,20 @@ export default function Hero() {
       <header className="hero">
         <div className="container hero__content">
           <div>
-            <h1 className="hero__title">{site.heroTitle}</h1>
+            <h1 className="hero__title">{t('hero.title')}</h1>
           </div>
 
           <nav className="hero__shortcuts">
-            {site.shortcuts.map(({ href, title, text, color }) => (
-              <Link key={href} className="shortcut" to={href} style={{ '--shortcut-color': color }}>
-                <span className="shortcut__title">{title}</span>
-                <span className="shortcut__text">{fillSiteText(text)}</span>
-                <span className="shortcut__action">{site.shortcutAction}</span>
+            {site.shortcuts.map(({ page, color }) => (
+              <Link
+                key={page}
+                className="shortcut"
+                to={path(site.pages[page].path)}
+                style={{ '--shortcut-color': color }}
+              >
+                <span className="shortcut__title">{t(`hero.cards.${page}.title`)}</span>
+                <span className="shortcut__text">{t(`hero.cards.${page}.text`, values)}</span>
+                <span className="shortcut__action">{t('hero.openPage')}</span>
               </Link>
             ))}
           </nav>

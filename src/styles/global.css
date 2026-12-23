@@ -96,7 +96,7 @@ section {
 /* Text */
 .section-title {
   position: relative;
-  padding-left: 16px;
+  padding-inline-start: 16px;
   font-size: clamp(24px, 3.2vw, 34px);
   line-height: 1.18;
 }
@@ -104,7 +104,8 @@ section {
 .section-title::before {
   content: '';
   position: absolute;
-  inset: 0.12em auto 0.12em 0;
+  inset-block: 0.12em;
+  inset-inline-start: 0;
   width: 4px;
   border-radius: 4px;
   background: var(--gradient);
@@ -129,10 +130,11 @@ section {
   font-size: 13.5px;
 }
 
-.arabic {
+/* A name in the other language, under the main one */
+.other-language {
+  display: block;
   color: var(--text-muted);
   font-size: 13px;
-  direction: rtl;
   unicode-bidi: isolate;
 }
 
@@ -183,4 +185,12 @@ section {
 /* Space under the last section of every page */
 main.container {
   padding-bottom: 64px;
+}
+
+/*
+ * Arabic pages run right to left, but year sequences and chart tracks keep
+ * reading left to right, oldest to newest, like the numbers on their axes.
+ */
+.ltr {
+  direction: ltr;
 }

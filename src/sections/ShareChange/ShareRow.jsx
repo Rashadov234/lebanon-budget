@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { useI18n } from '../../components/I18nProvider.jsx';
 import { formatNumber } from '../../lib/format.js';
 
 function formatChange(change) {
@@ -20,6 +21,7 @@ function placeLabel({ from, to, change }, axisMax) {
 /** One administration: a hollow dot at the old share and a solid dot that travels to the new one. */
 export default function ShareRow({ row, axis }) {
   const { name, from, to, change } = row;
+  const i18n = useI18n();
   const trackRef = useRef(null);
   const [hasStarted, setHasStarted] = useState(false);
 
@@ -37,11 +39,13 @@ export default function ShareRow({ row, axis }) {
   return (
     <div className={`share-row ${change >= 0 ? 'share-row--gain' : 'share-row--loss'}`}>
       <div>
-        <span className="share-row__name">{name.en}</span>
-        <span className="arabic">{name.ar}</span>
+        <span className="share-row__name">{i18n.name(name)}</span>
+        <span className="other-language" lang={i18n.otherLang} dir="auto">
+          {i18n.otherName(name)}
+        </span>
       </div>
 
-      <div className="share-track" style={{ '--steps': axis.stepCount }} ref={trackRef}>
+      <div className="share-track ltr" style={{ '--steps': axis.stepCount }} ref={trackRef}>
         <span
           className="share-track__line"
           style={{

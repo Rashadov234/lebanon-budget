@@ -48,10 +48,10 @@ export function getLineName(line) {
   return line.levels.findLast((level) => level.en);
 }
 
-/** The names above a line's own name, without repeats. */
-export function getLinePath(line) {
-  const parents = line.levels.slice(0, -1).map((level) => level.en);
-  return [...new Set(parents.filter(Boolean))];
+/** The names above a line's own name, without repeats, in one language ("en" or "ar"). */
+export function getLinePath(line, lang = 'en') {
+  const parents = line.levels.slice(0, -1).filter((level) => level.en);
+  return [...new Set(parents.map((level) => level[lang] || level.en))];
 }
 
 function createNode(name, parent) {
@@ -98,6 +98,7 @@ function listSearchableLines(node, ancestors = []) {
     return {
       node: child,
       path: path.map(({ name }) => name.en),
+      names: path.map(({ name }) => name),
       searchText: path.map(({ name }) => `${name.en} ${name.ar}`).join(' ').toLowerCase(),
     };
   });
@@ -105,14 +106,20 @@ function listSearchableLines(node, ancestors = []) {
 
 export const searchableLines = listSearchableLines(budgetTree);
 
-/** Totals for each kind of spending (wages, transfers...), largest first. */
+/**
+ * Totals for each kind of spending (wages, transfers...), largest first.
+ * `name` is the English name, used as its id; `label` holds both languages.
+ */
 function listSpendingTypes() {
   const typesByName = new Map();
 
   budgetLines.forEach((line) => {
-    const name = line.levels[SPENDING_TYPE_LEVEL].en;
+    const level = line.levels[SPENDING_TYPE_LEVEL];
+    const name = level.en;
     if (!name) return;
-    if (!typesByName.has(name)) typesByName.set(name, { name, amounts: emptyAmounts() });
+    if (!typesByName.has(name)) {
+      typesByName.set(name, { name, label: level, amounts: emptyAmounts() });
+    }
     addAmounts(typesByName.get(name).amounts, line.amounts);
   });
 

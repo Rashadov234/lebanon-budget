@@ -1,0 +1,180 @@
+{
+  "format": {
+    "units": {
+      "T": "T",
+      "B": "B",
+      "M": "M",
+      "K": "K"
+    },
+    "money": {
+      "USD": "${number}",
+      "LBP": "{number}"
+    },
+    "overShare": "over 99%",
+    "underShare": "under 0.1%",
+    "numberWords": [
+      "zero",
+      "one",
+      "two",
+      "three",
+      "four",
+      "five",
+      "six",
+      "seven",
+      "eight",
+      "nine",
+      "ten",
+      "eleven",
+      "twelve",
+      "thirteen",
+      "fourteen",
+      "fifteen",
+      "sixteen",
+      "seventeen",
+      "eighteen",
+      "nineteen",
+      "twenty"
+    ],
+    "quote": "“{text}”"
+  },
+  "common": {
+    "backToOverview": "← Back to the overview",
+    "switchLanguage": "Read this page in {language}",
+    "currencyLabel": "Currency",
+    "currencies": {
+      "USD": "USD",
+      "LBP": "LBP"
+    },
+    "yearLabel": "Year",
+    "crumbSeparator": "›",
+    "openArrow": "▸"
+  },
+  "pages": {
+    "home": {
+      "title": "Lebanon's budget, charted",
+      "description": "Lebanon's state budget from {firstYear} to {latestYear}: how big it is, what it buys, whose share grew, the biggest lines and a searchable table of every line."
+    },
+    "shareChange": {
+      "title": "Whose share grew? · Lebanon's budget, charted",
+      "description": "How each administration's share of Lebanon's state budget grew or shrank between any two years from {firstYear} to {latestYear}."
+    },
+    "biggestLines": {
+      "title": "The biggest budget lines · Lebanon's budget, charted",
+      "description": "The {biggestLineCount} largest lines in Lebanon's state budget, year by year from {firstYear} to {latestYear}."
+    },
+    "everyLine": {
+      "title": "Every line, every year · Lebanon's budget, charted",
+      "description": "The full table of Lebanon's state budget: every line in all {budgetCount} budgets from {firstYear} to {latestYear}, searchable in English and Arabic."
+    },
+    "notFound": {
+      "title": "Page not found · Lebanon's budget, charted",
+      "description": "This page does not exist."
+    }
+  },
+  "hero": {
+    "title": "The State Budget",
+    "openPage": "Open page",
+    "cards": {
+      "shareChange": {
+        "title": "Budget Across The Largest Administrations",
+        "text": "Compare any two years, administration by administration"
+      },
+      "biggestLines": {
+        "title": "Top Entities & Figures",
+        "text": "The {biggestLineCount} largest lines, ranked, for any year"
+      },
+      "everyLine": {
+        "title": "The Budget Tree",
+        "text": "The full table: {lineCount} lines across {budgetCount} budgets"
+      }
+    }
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "text": "The address may be mistyped, or the page has moved.",
+    "link": "Go to the overview"
+  },
+  "budgetSize": {
+    "title": "How big is the budget? Far more lira, far fewer dollars",
+    "intro": "The same {budgetCount} budgets counted twice. Lira rises above the line, and what it is worth in dollars hangs below. Click a year to read it.",
+    "legendLbp": "In lira",
+    "legendUsd": "In dollars, at that year’s official rate",
+    "noData": "no data",
+    "first": "{year}: the first budget in the data. One dollar was counted as LBP {rate}.",
+    "timesAnd": "{year}: {times} the lira of {firstYear}, and {usd}% of its dollars. One dollar was counted as LBP {rate}.",
+    "timesBut": "{year}: {times} the lira of {firstYear}, but {usd}% of its dollars. One dollar was counted as LBP {rate}.",
+    "percentAnd": "{year}: {lbp}% of the lira of {firstYear}, and {usd}% of its dollars. One dollar was counted as LBP {rate}.",
+    "percentBut": "{year}: {lbp}% of the lira of {firstYear}, but {usd}% of its dollars. One dollar was counted as LBP {rate}.",
+    "times": {
+      "one": "{count} time",
+      "other": "{count} times"
+    }
+  },
+  "balance": {
+    "title": "What does it buy?",
+    "intro": "Set two kinds of spending against each other. Each pan shows the amount and its share of that year’s budget, and every coin is 1% of it. Click a year under the scale to tip it.",
+    "leftPan": "Left pan",
+    "rightPan": "Right pan",
+    "scaleLabel": "Balance scale",
+    "different": "Pick two different kinds of spending.",
+    "same": "In {year}, they weigh the same: {amount} each.",
+    "onlyOne": "In {year}, only {heavier} has money in it.",
+    "level": "In {year}, the two are almost level: {heavier} and {lighter}.",
+    "outweighs": "In {year}, {heavier} outweighs {lighter} {ratio} to 1",
+    "item": "“{name}” ({amount})"
+  },
+  "shareChange": {
+    "title": "Whose share grew, and whose shrank?",
+    "intro": "Each dot travels from an administration’s slice of one budget to its slice of another. Pick any two years.",
+    "from": "From",
+    "to": "to",
+    "unitNote": "Share of that year’s whole budget",
+    "sameYears": "Pick two different years.",
+    "finding": "From {from} to {to}, “{winner}” gained the most, {gain} points, and “{loser}” lost the most, {loss}.",
+    "hidden": "Showing the {visible} largest moves. The other {hidden} administrations each moved by {max} points or less.",
+    "axisUnit": "points"
+  },
+  "biggestLines": {
+    "title": "Which single lines are the biggest?",
+    "intro": "The {count} largest lines take {share} of the {year} budget.",
+    "rank": "#",
+    "line": "Line",
+    "size": "Size",
+    "amount": "Amount",
+    "share": "Share",
+    "others": "All the other lines together",
+    "othersCount": "{count} lines with money in {year}"
+  },
+  "budgetTable": {
+    "title": "Every line, every year",
+    "intro": "The full budget table, with all {budgetCount} budgets side by side. Click a line to open what is inside it, or a year to sort by it. Search works in English and Arabic.",
+    "searchLabel": "Search all lines",
+    "searchPlaceholder": "Line name…",
+    "shareYear": "% of year",
+    "changeFrom": "Change from",
+    "changeTo": "to",
+    "noteUsd": "Values in US dollars, converted at each year’s official rate.",
+    "noteLbp": "Values in Lebanese pounds.",
+    "noResults": "No line matches. Try a shorter word.",
+    "results": {
+      "one": "{count} matching line",
+      "other": "{count} matching lines"
+    },
+    "resultsLimit": " (showing {max})",
+    "tableLabel": "Budget table",
+    "back": "← Back",
+    "total": "Total",
+    "path": "Path",
+    "searchTotal": "Total of all matching lines ({count})",
+    "root": "All budget",
+    "levels": [
+      "Administration",
+      "Chapter",
+      "Position",
+      "Item",
+      "Paragraph",
+      "Detail"
+    ],
+    "changeHeader": "Δ {from}→{to}"
+  }
+}

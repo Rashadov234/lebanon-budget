@@ -1,6 +1,7 @@
 import { administrations, yearTotals } from '../../lib/budget.js';
 
-const VISIBLE_CHANGES = 12;
+/** How many administrations the chart shows: the ones whose share moved most. */
+export const VISIBLE_CHANGES = 12;
 
 /** An administration's percentage of the whole budget in one year. */
 function getShare(administration, yearIndex) {

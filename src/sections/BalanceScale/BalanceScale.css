@@ -104,3 +104,12 @@
 .year-track__right {
   background: var(--red-light);
 }
+
+/* Right to left (Arabic): keep the left pan's menu on the left, above its pan */
+[dir='rtl'] .balance__selects {
+  direction: ltr;
+}
+
+[dir='rtl'] .balance__selects > * {
+  direction: rtl;
+}

@@ -19,7 +19,7 @@
   color: var(--text-muted);
   font-size: 13.5px;
   font-weight: 700;
-  text-align: left;
+  text-align: start;
 }
 
 .lines-table td {
@@ -34,10 +34,10 @@
 
 .lines-table__rank {
   width: 40px;
-  padding-left: 16px !important;
+  padding-inline-start: 16px !important;
   color: var(--text-muted);
   font-weight: 700;
-  text-align: right !important;
+  text-align: end !important;
 }
 
 .lines-table__name {
@@ -73,7 +73,7 @@
 }
 
 .lines-table__num {
-  text-align: right !important;
+  text-align: end !important;
   white-space: nowrap;
 }
 
@@ -90,7 +90,7 @@
 
 .lines-table th:last-child,
 .lines-table td:last-child {
-  padding-right: 16px;
+  padding-inline-end: 16px;
 }
 
 .lines-table tfoot td {

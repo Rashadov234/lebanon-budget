@@ -16,7 +16,7 @@
   display: inline-block;
   width: 11px;
   height: 11px;
-  margin-right: 7px;
+  margin-inline-end: 7px;
   border-radius: 50%;
 }
 

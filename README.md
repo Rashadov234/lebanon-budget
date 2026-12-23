@@ -40,12 +40,14 @@ src/
     HomePage.jsx      The main page: hero and the two charts
     SubPage.jsx       Layout of every other page: top bar, back link, section
     NotFoundPage.jsx  Shown for any unknown address
-  data/               All data, as JSON (see below)
+  data/               All data and all text, as JSON (see below)
+    i18n/             The site's text, one file per language: en.json, ar.json
   lib/
     constants.js      Years, exchange rates, budget levels, source (from dataset.json)
     budget.js         Prepares the data: lines, tree, totals, spending types
     format.js         Turns numbers into text: $1.23B, 27%
-    templateValues.js Fills {placeholders} in site.json texts
+    i18n.js           Languages: translations (with plural forms) and number formatting
+    templateValues.js Values for {placeholders} in the texts
   hooks/              Reusable behaviour (page title, delayed search, media queries)
   components/         Small parts shared by several sections
   styles/global.css   Colours, base elements, shared classes
@@ -58,15 +60,26 @@ src/
     BudgetTable/      Every line, every year (/every-line/)
 ```
 
-### Pages
+### Pages and languages
 
-Each page's address, tab title and description are in `site.json` → `pages`. To add a page,
-add an entry there, then add its section to `SUB_PAGES` in `src/App.jsx`. Link to pages with
-React Router's `<Link to="...">`, not `<a href>`, so the site doesn't reload.
+Every address starts with its language: `/en/every-line/`, `/ar/every-line/`. `/` and old
+addresses without a language move to English. The switch in the navy bar opens the same page
+in the other language. Arabic pages run right to left; year sequences and chart tracks stay
+left to right, oldest year first (the `ltr` class).
 
-`index.html` carries the home page's title and description, for link previews that don't run
-JavaScript. Other pages set theirs in the browser (`src/hooks/usePageMeta.js`), so a shared
-link to a sub page previews with the home page's text.
+Each page's address is in `site.json` → `pages`; its tab title and description are in each
+language's file → `pages`. To add a page, add both, then add its section to `SUB_PAGES` in
+`src/App.jsx`. Link with React Router's `<Link to={path('/my-page/')}>`, where `path` comes
+from `useI18n()`, so the link keeps the language and the site doesn't reload.
+
+Components get the language with `useI18n()` (`src/components/I18nProvider.jsx`):
+`t('section.key', values)` for text, `f` for numbers and money, `name(names)` for a budget
+name in the page's language. An entry with plural forms (`one`, `other`, and in Arabic also
+`zero`, `two`, `few`, `many`) is picked by `values.count`.
+
+`index.html` carries the English home page's title and description, for link previews that
+don't run JavaScript. Other pages set theirs in the browser (`src/hooks/usePageMeta.js`), so a
+shared link to a sub page previews with the English home page's text.
 
 Every section keeps its own state, so changing one chart never affects another.
 
@@ -82,7 +95,8 @@ animation settings (sizes, speeds, how many rows to show).
 | `lines.json`   | Every budget line: name positions, then one amount per year |
 | `names.json`   | Every name once, as `[englishName, arabicName]` |
 | `dataset.json` | Facts about the data: source, years, official dollar rates, the budget levels, the unit of the amounts |
-| `site.json`    | Site content: the hero title, each page's address, title and description, the hero shortcut cards and their button label, the scale's first comparison, how many lines "biggest lines" ranks |
+| `site.json`    | Site settings: the languages, each page's address, the hero cards' pages and colours, the scale's first comparison, how many lines "biggest lines" ranks |
+| `i18n/en.json`, `i18n/ar.json` | All the site's text in each language, including how numbers and money are written |
 
 To keep `lines.json` small, names are stored once and lines refer to them by position:
 
@@ -92,7 +106,7 @@ To keep `lines.json` small, names are stored once and lines refer to them by pos
 - amounts are in units of `amountUnitLbp` LBP (1000, so **thousands of LBP**)
 
 Texts that mention the years, the number of budgets, the line count or the dollar rates are
-built from these files. Texts in `site.json` (page descriptions, shortcut cards) can use
+built from these files. Texts in the language files can use
 `{firstYear}`, `{latestYear}`, `{budgetCount}`, `{lineCount}` and `{biggestLineCount}`.
 
 `src/lib/constants.js` and `src/lib/budget.js` are the only files that read the data files'

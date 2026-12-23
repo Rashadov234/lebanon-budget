@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
 import CurrencySwitch from '../../components/CurrencySwitch.jsx';
+import { useI18n } from '../../components/I18nProvider.jsx';
 import SectionIntro from '../../components/SectionIntro.jsx';
 import site from '../../data/site.json' with { type: 'json' };
 import YearPicker from '../../components/YearPicker.jsx';
 import { budgetLines, getLineName, getLinePath, toCurrency, yearTotals } from '../../lib/budget.js';
 import { LATEST_YEAR_INDEX, USD, YEARS } from '../../lib/constants.js';
-import { formatCountWord, formatMoney, formatNumber, formatShare } from '../../lib/format.js';
 import '../../components/controls.css';
 import './BiggestLines.css';
 
@@ -21,6 +21,7 @@ const countFundedLines = (yearIndex) =>
   budgetLines.filter((line) => line.amounts[yearIndex] > 0).length;
 
 export default function BiggestLines() {
+  const { t, f, lang, name: pickName, otherName } = useI18n();
   const [yearIndex, setYearIndex] = useState(LATEST_YEAR_INDEX);
   const [currency, setCurrency] = useState(USD);
 
@@ -30,14 +31,16 @@ export default function BiggestLines() {
   const listedTotal = biggestLines.reduce((sum, line) => sum + line.amounts[yearIndex], 0);
   const largestAmount = biggestLines[0].amounts[yearIndex];
 
-  const formatAmount = (amount) =>
-    formatMoney(toCurrency(amount, yearIndex, currency), currency);
+  const formatAmount = (amount) => f.money(toCurrency(amount, yearIndex, currency), currency);
 
   return (
     <section id="lines">
-      <SectionIntro title="Which single lines are the biggest?">
-        The {formatCountWord(LINE_COUNT)} largest lines take {formatShare(listedTotal / yearTotal)} of the{' '}
-        {YEARS[yearIndex]} budget.
+      <SectionIntro title={t('biggestLines.title')}>
+        {t('biggestLines.intro', {
+          count: f.countWord(LINE_COUNT),
+          share: f.share(listedTotal / yearTotal),
+          year: YEARS[yearIndex],
+        })}
       </SectionIntro>
 
       <div className="controls">
@@ -49,11 +52,11 @@ export default function BiggestLines() {
         <table className="lines-table">
           <thead>
             <tr>
-              <th className="lines-table__rank">#</th>
-              <th>Line</th>
-              <th className="lines-table__bar-cell">Size</th>
-              <th className="lines-table__num">Amount</th>
-              <th className="lines-table__num">Share</th>
+              <th className="lines-table__rank">{t('biggestLines.rank')}</th>
+              <th>{t('biggestLines.line')}</th>
+              <th className="lines-table__bar-cell">{t('biggestLines.size')}</th>
+              <th className="lines-table__num">{t('biggestLines.amount')}</th>
+              <th className="lines-table__num">{t('biggestLines.share')}</th>
             </tr>
           </thead>
 
@@ -65,10 +68,12 @@ export default function BiggestLines() {
                 <tr key={line.id}>
                   <td className="lines-table__rank">{index + 1}</td>
                   <td>
-                    <div className="lines-table__name" title={name.ar}>
-                      {name.en}
+                    <div className="lines-table__name" title={otherName(name)}>
+                      {pickName(name)}
                     </div>
-                    <div className="lines-table__path">{getLinePath(line).join(' › ')}</div>
+                    <div className="lines-table__path">
+                      {getLinePath(line, lang).join(` ${t('common.crumbSeparator')} `)}
+                    </div>
                   </td>
                   <td className="lines-table__bar-cell">
                     <div className="lines-table__track">
@@ -79,7 +84,7 @@ export default function BiggestLines() {
                     </div>
                   </td>
                   <td className="lines-table__num lines-table__amount">{formatAmount(amount)}</td>
-                  <td className="lines-table__num">{formatShare(amount / yearTotal)}</td>
+                  <td className="lines-table__num">{f.share(amount / yearTotal)}</td>
                 </tr>
               );
             })}
@@ -89,16 +94,18 @@ export default function BiggestLines() {
             <tr>
               <td className="lines-table__rank" />
               <td colSpan={2}>
-                <div className="lines-table__name">All the other lines together</div>
+                <div className="lines-table__name">{t('biggestLines.others')}</div>
                 <div className="lines-table__path">
-                  {formatNumber(countFundedLines(yearIndex) - LINE_COUNT)} lines with money in{' '}
-                  {YEARS[yearIndex]}
+                  {t('biggestLines.othersCount', {
+                    count: f.number(countFundedLines(yearIndex) - LINE_COUNT),
+                    year: YEARS[yearIndex],
+                  })}
                 </div>
               </td>
               <td className="lines-table__num lines-table__amount">
                 {formatAmount(yearTotal - listedTotal)}
               </td>
-              <td className="lines-table__num">{formatShare((yearTotal - listedTotal) / yearTotal)}</td>
+              <td className="lines-table__num">{f.share((yearTotal - listedTotal) / yearTotal)}</td>
             </tr>
           </tfoot>
         </table>

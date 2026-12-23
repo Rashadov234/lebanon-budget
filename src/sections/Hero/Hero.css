@@ -22,7 +22,7 @@
   gap: 12px;
 }
 
-/* Shortcut cards on the right: title and text on the left, button on the right */
+/* Shortcut cards: title and text first, button at the end */
 .shortcut {
   position: relative;
   display: grid;
@@ -103,6 +103,10 @@
 .shortcut:focus-visible .shortcut__action {
   filter: brightness(0.95);
   box-shadow: 0 6px 16px rgb(12 159 193 / 0.3);
+}
+
+[dir='rtl'] .shortcut::before {
+  background: linear-gradient(to left, var(--shortcut-color), transparent);
 }
 
 @media (max-width: 820px) {

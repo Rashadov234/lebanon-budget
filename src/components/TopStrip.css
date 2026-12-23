@@ -1,5 +1,28 @@
-/* Same height as the register site's strip */
+/* Same size as the register site's strip: 28px, with the language switch at the end */
 .top-strip {
   height: 28px;
   background: var(--navy);
+}
+
+.top-strip__content {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+}
+
+.language-switch {
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.language-switch:hover,
+.language-switch:focus-visible {
+  background: rgb(255 255 255 / 0.16);
 }
