@@ -8,17 +8,9 @@ import { formatMoney, formatNumber } from '../../lib/format.js';
 import ScaleDrawing from './ScaleDrawing.jsx';
 import './BalanceScale.css';
 
-/** Ready-made comparisons. `left` and `right` are item names from the budget. */
-const PRESETS = [
-  { label: 'Debt or social benefits', left: 'Financial expenses', right: 'Social benefits' },
-  {
-    label: 'Wages or construction',
-    left: 'Allowances, salaries, wages, and their supplements',
-    right: 'Constructions under implementation',
-  },
-  { label: 'Supplies or equipment', left: 'Consumer goods', right: 'Equipment' },
-  { label: 'Transfers or maintenance', left: 'Transfers', right: 'Maintenance' },
-];
+/** The comparison shown first. Names are item names from the budget. */
+const DEFAULT_LEFT = 'Financial expenses';
+const DEFAULT_RIGHT = 'Social benefits';
 
 const findType = (name) => spendingTypes.find((type) => type.name === name);
 
@@ -44,8 +36,8 @@ function describeBalance(left, right, yearIndex, formatAmount) {
 }
 
 export default function BalanceScale() {
-  const [leftName, setLeftName] = useState(PRESETS[0].left);
-  const [rightName, setRightName] = useState(PRESETS[0].right);
+  const [leftName, setLeftName] = useState(DEFAULT_LEFT);
+  const [rightName, setRightName] = useState(DEFAULT_RIGHT);
   const [yearIndex, setYearIndex] = useState(LATEST_YEAR_INDEX);
   const [currency, setCurrency] = useState(USD);
 
@@ -55,10 +47,6 @@ export default function BalanceScale() {
   const formatAmount = (amount) =>
     formatMoney(toCurrency(amount, yearIndex, currency), currency);
 
-  function applyPreset(preset) {
-    setLeftName(preset.left);
-    setRightName(preset.right);
-  }
 
   return (
     <section id="what">
@@ -68,26 +56,10 @@ export default function BalanceScale() {
       </SectionIntro>
 
       <div className="card balance">
-        <div className="balance__presets">
-          {PRESETS.map((preset) => {
-            const isSelected = preset.left === leftName && preset.right === rightName;
-            return (
-              <button
-                key={preset.label}
-                type="button"
-                className={`pill ${isSelected ? 'is-selected' : ''}`}
-                onClick={() => applyPreset(preset)}
-              >
-                {preset.label}
-              </button>
-            );
-          })}
-          <CurrencySwitch value={currency} onChange={setCurrency} />
-        </div>
-
         <div className="balance__selects">
           <SpendingSelect label="Left pan" value={leftName} onChange={setLeftName} />
           <SpendingSelect label="Right pan" value={rightName} onChange={setRightName} />
+          <CurrencySwitch value={currency} onChange={setCurrency} />
         </div>
 
         <ScaleDrawing

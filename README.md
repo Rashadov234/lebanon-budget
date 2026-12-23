@@ -34,6 +34,7 @@ Or, from this folder: `npx vercel`.
 src/
   main.jsx            Starts the main page
   App.jsx             The order of the sections on the main page
+  share-change.jsx    Starts the sub page at /share-change/ (HTML in share-change/index.html)
   biggest-lines.jsx   Starts the sub page at /biggest-lines/ (HTML in biggest-lines/index.html)
   every-line.jsx      Starts the sub page at /every-line/ (HTML in every-line/index.html)
   pages/              Layouts of the sub pages
@@ -48,7 +49,7 @@ src/
   sections/           One folder per section, with its own CSS
     Hero/             Title and shortcut cards
     BudgetSize/       How big is the budget?
-    ShareChange/      Whose share grew, and whose shrank?
+    ShareChange/      Whose share grew, and whose shrank? (own page, linked from the hero)
     BalanceScale/     What does it buy?
     BiggestLines/     Which single lines are the biggest? (own page, linked from the hero)
     BudgetTable/      Every line, every year (own page, linked from the hero)

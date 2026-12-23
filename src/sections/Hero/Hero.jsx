@@ -3,6 +3,13 @@ import './Hero.css';
 
 const SHORTCUTS = [
   {
+    href: '/share-change/',
+    title: 'Whose share grew?',
+    text: 'Compare any two years, administration by administration',
+    action: 'Compare',
+    color: '#c25b5b',
+  },
+  {
     href: '/biggest-lines/',
     title: 'Which lines are the biggest?',
     text: 'The fifteen largest lines, ranked, for any year',

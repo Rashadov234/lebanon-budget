@@ -2,22 +2,23 @@
   padding: 16px;
 }
 
-.balance__presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* The currency switch sits at the end of the preset row */
-.balance__presets .currency-switch {
-  margin-left: auto;
-}
-
+/* Left pan, right pan, then the currency switch */
 .balance__selects {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr auto;
   gap: 12px;
-  margin-top: 14px;
+  align-items: end;
+}
+
+@media (max-width: 560px) {
+  .balance__selects {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .balance__selects .currency-switch {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
 }
 
 .balance__selects label {
