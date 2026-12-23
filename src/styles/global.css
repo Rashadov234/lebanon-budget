@@ -179,3 +179,8 @@ section {
     transition: none !important;
   }
 }
+
+/* Space under the last section of every page */
+main.container {
+  padding-bottom: 64px;
+}

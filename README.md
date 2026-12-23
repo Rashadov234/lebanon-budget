@@ -38,7 +38,7 @@ src/
   App.jsx             The pages and their addresses
   pages/
     HomePage.jsx      The main page: hero and the two charts
-    SubPage.jsx       Layout of every other page: top bar, back link, section, footer
+    SubPage.jsx       Layout of every other page: top bar, back link, section
     NotFoundPage.jsx  Shown for any unknown address
   data/               All data, as JSON (see below)
   lib/
@@ -56,7 +56,6 @@ src/
     ShareChange/      Whose share grew, and whose shrank? (/share-change/)
     BiggestLines/     Which single lines are the biggest? (/biggest-lines/)
     BudgetTable/      Every line, every year (/every-line/)
-    Footer/           Source and notes
 ```
 
 ### Pages
@@ -106,5 +105,4 @@ format. The rest of the app uses what they export.
 3. In `BudgetSize.css` and `BalanceScale.css`, raise the column counts in
    `grid-template-columns` by one.
 
-The year range, the number of budgets, the rate list in the footer and the page descriptions
-update by themselves.
+The number of budgets, the dollar rates and the page descriptions update by themselves.
