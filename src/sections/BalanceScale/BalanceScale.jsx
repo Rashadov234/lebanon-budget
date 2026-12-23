@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import CurrencySwitch from '../../components/CurrencySwitch.jsx';
 import SectionIntro from '../../components/SectionIntro.jsx';
+import site from '../../data/site.json' with { type: 'json' };
 import { useMediaQuery } from '../../hooks/useMediaQuery.js';
 import { spendingTypes, toCurrency, yearTotals } from '../../lib/budget.js';
 import { LATEST_YEAR_INDEX, USD, YEARS } from '../../lib/constants.js';
@@ -8,9 +9,8 @@ import { formatMoney, formatNumber } from '../../lib/format.js';
 import ScaleDrawing from './ScaleDrawing.jsx';
 import './BalanceScale.css';
 
-/** The comparison shown first. Names are item names from the budget. */
-const DEFAULT_LEFT = 'Financial expenses';
-const DEFAULT_RIGHT = 'Social benefits';
+/** The comparison shown first, from site.json. Names are spending types from the budget. */
+const { defaultLeft: DEFAULT_LEFT, defaultRight: DEFAULT_RIGHT } = site.balanceScale;
 
 const findType = (name) => spendingTypes.find((type) => type.name === name);
 

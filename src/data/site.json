@@ -1,0 +1,58 @@
+{
+  "pages": {
+    "home": {
+      "path": "/",
+      "title": "Lebanon's budget, charted",
+      "description": "Lebanon's state budget from {firstYear} to {latestYear}: how big it is, what it buys, whose share grew, the biggest lines and a searchable table of every line."
+    },
+    "shareChange": {
+      "path": "/share-change/",
+      "title": "Whose share grew? · Lebanon's budget, charted",
+      "description": "How each administration's share of Lebanon's state budget grew or shrank between any two years from {firstYear} to {latestYear}."
+    },
+    "biggestLines": {
+      "path": "/biggest-lines/",
+      "title": "The biggest budget lines · Lebanon's budget, charted",
+      "description": "The {biggestLineCount} largest lines in Lebanon's state budget, year by year from {firstYear} to {latestYear}."
+    },
+    "everyLine": {
+      "path": "/every-line/",
+      "title": "Every line, every year · Lebanon's budget, charted",
+      "description": "The full table of Lebanon's state budget: every line in all {budgetCount} budgets from {firstYear} to {latestYear}, searchable in English and Arabic."
+    },
+    "notFound": {
+      "title": "Page not found · Lebanon's budget, charted",
+      "description": "This page does not exist."
+    }
+  },
+  "shortcuts": [
+    {
+      "href": "/share-change/",
+      "title": "Whose share grew?",
+      "text": "Compare any two years, administration by administration",
+      "action": "Compare",
+      "color": "#c25b5b"
+    },
+    {
+      "href": "/biggest-lines/",
+      "title": "Which lines are the biggest?",
+      "text": "The {biggestLineCount} largest lines, ranked, for any year",
+      "action": "Rank",
+      "color": "#0c9fc1"
+    },
+    {
+      "href": "/every-line/",
+      "title": "Every line, every year",
+      "text": "The full table: {lineCount} lines across {budgetCount} budgets",
+      "action": "Browse",
+      "color": "#9a89cf"
+    }
+  ],
+  "balanceScale": {
+    "defaultLeft": "Financial expenses",
+    "defaultRight": "Social benefits"
+  },
+  "biggestLines": {
+    "count": 15
+  }
+}

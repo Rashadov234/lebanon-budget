@@ -31,30 +31,43 @@ Or, from this folder: `npx vercel`.
 ## Folder structure
 
 ```
+index.html            The only HTML file. Every page is drawn inside it by React Router
+vercel.json           Sends every address to index.html, so /every-line/ etc. load on Vercel
 src/
-  main.jsx            Starts the main page
-  App.jsx             The order of the sections on the main page
-  share-change.jsx    Starts the sub page at /share-change/ (HTML in share-change/index.html)
-  biggest-lines.jsx   Starts the sub page at /biggest-lines/ (HTML in biggest-lines/index.html)
-  every-line.jsx      Starts the sub page at /every-line/ (HTML in every-line/index.html)
-  pages/              Layouts of the sub pages
-  data/               The budget data (see below)
+  main.jsx            Starts the app
+  App.jsx             The pages and their addresses
+  pages/
+    HomePage.jsx      The main page: hero and the two charts
+    SubPage.jsx       Layout of every other page: top bar, back link, section, footer
+    NotFoundPage.jsx  Shown for any unknown address
+  data/               All data, as JSON (see below)
   lib/
-    constants.js      Years, exchange rates, budget levels
+    constants.js      Years, exchange rates, budget levels, source (from dataset.json)
     budget.js         Prepares the data: lines, tree, totals, spending types
     format.js         Turns numbers into text: $1.23B, 27%
-  hooks/              Reusable behaviour (delayed search, media queries)
+    templateValues.js Fills {placeholders} in site.json texts
+  hooks/              Reusable behaviour (page title, delayed search, media queries)
   components/         Small parts shared by several sections
   styles/global.css   Colours, base elements, shared classes
   sections/           One folder per section, with its own CSS
-    Hero/             Title and shortcut cards
-    BudgetSize/       How big is the budget?
-    ShareChange/      Whose share grew, and whose shrank? (own page, linked from the hero)
-    BalanceScale/     What does it buy?
-    BiggestLines/     Which single lines are the biggest? (own page, linked from the hero)
-    BudgetTable/      Every line, every year (own page, linked from the hero)
+    Hero/             Title and the cards that open the other pages
+    BudgetSize/       How big is the budget? (main page)
+    BalanceScale/     What does it buy? (main page)
+    ShareChange/      Whose share grew, and whose shrank? (/share-change/)
+    BiggestLines/     Which single lines are the biggest? (/biggest-lines/)
+    BudgetTable/      Every line, every year (/every-line/)
     Footer/           Source and notes
 ```
+
+### Pages
+
+Each page's address, tab title and description are in `site.json` → `pages`. To add a page,
+add an entry there, then add its section to `SUB_PAGES` in `src/App.jsx`. Link to pages with
+React Router's `<Link to="...">`, not `<a href>`, so the site doesn't reload.
+
+`index.html` carries the home page's title and description, for link previews that don't run
+JavaScript. Other pages set theirs in the browser (`src/hooks/usePageMeta.js`), so a shared
+link to a sub page previews with the home page's text.
 
 Every section keeps its own state, so changing one chart never affects another.
 
@@ -62,21 +75,36 @@ Every section keeps its own state, so changing one chart never affects another.
 
 Source: [Gherbal Initiative, The State Budget](https://elgherbal.org/en/state-budget).
 
-To keep the files small, names are stored once and lines refer to them by position:
+All data lives in `src/data/` as JSON. The code reads it and keeps only layout and
+animation settings (sizes, speeds, how many rows to show).
 
-- `names.json`: `[englishName, arabicName]`
-- `lines.json`: 6 name positions, then 8 amounts
-  - the names are, in order: administration, chapter, position, item, paragraph, detail
-  - the amounts are in **thousands of LBP** for 2017, 2018, 2019, 2020, 2022, 2024, 2025, 2026
+| File           | What it holds |
+| -------------- | ------------- |
+| `lines.json`   | Every budget line: name positions, then one amount per year |
+| `names.json`   | Every name once, as `[englishName, arabicName]` |
+| `dataset.json` | Facts about the data: source, years, official dollar rates, the budget levels, the unit of the amounts |
+| `site.json`    | Site content: each page's address, title and description, the hero shortcut cards, the scale's first comparison, how many lines "biggest lines" ranks |
 
-`src/lib/budget.js` is the only file that reads this format. The rest of the app uses the
-objects it creates.
+To keep `lines.json` small, names are stored once and lines refer to them by position:
+
+- each row is one name position per level in `dataset.json` → `levels`
+  (administration, chapter, position, item, paragraph, detail), then one amount per year in
+  `dataset.json` → `years`
+- amounts are in units of `amountUnitLbp` LBP (1000, so **thousands of LBP**)
+
+Texts that mention the years, the number of budgets, the line count or the dollar rates are
+built from these files. Texts in `site.json` (page descriptions, shortcut cards) can use
+`{firstYear}`, `{latestYear}`, `{budgetCount}`, `{lineCount}` and `{biggestLineCount}`.
+
+`src/lib/constants.js` and `src/lib/budget.js` are the only files that read the data files'
+format. The rest of the app uses what they export.
 
 ### Adding a year
 
 1. Add the year's amount to the end of every row in `lines.json`.
-2. In `src/lib/constants.js`, add the year to `YEARS` and its rate to `LBP_PER_USD`.
+2. In `dataset.json`, add `{ "year": ..., "lbpPerUsd": ... }` to the end of `years`.
 3. In `BudgetSize.css` and `BalanceScale.css`, raise the column counts in
    `grid-template-columns` by one.
-4. Update the texts that mention years or the number of budgets: `index.html`, `Hero.jsx`,
-   `BudgetSize.jsx`, `BudgetTable.jsx` and `Footer.jsx`.
+
+The year range, the number of budgets, the rate list in the footer and the page descriptions
+update by themselves.

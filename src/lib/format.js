@@ -45,3 +45,46 @@ export function formatShare(fraction) {
   if (fraction >= 0.001) return `${formatNumber(fraction * 100, 1)}%`;
   return fraction > 0 ? 'under 0.1%' : '0%';
 }
+
+const NUMBER_WORDS = [
+  'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+  'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen',
+  'nineteen', 'twenty',
+];
+
+/** Small counts as words for running text: 8 -> "eight". Larger ones stay digits. */
+export function formatCountWord(count) {
+  return NUMBER_WORDS[count] ?? formatNumber(count);
+}
+
+/** "2017–2020", or just "2022" for a single year. */
+const formatYearSpan = (first, last) => (first === last ? `${first}` : `${first}–${last}`);
+
+/** Joins a list as "a, b and c". */
+export function formatList(items) {
+  if (items.length <= 1) return items.join('');
+  return `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+}
+
+/**
+ * Groups years that share a rate: "LBP 1,500 for 2017–2020, 15,000 for 2022 and
+ * 89,500 for 2024–2026". `years` and `rates` are in the same order.
+ */
+export function describeRates(years, rates) {
+  const groups = [];
+  years.forEach((year, index) => {
+    const last = groups.at(-1);
+    if (last && last.rate === rates[index]) last.lastYear = year;
+    else groups.push({ rate: rates[index], firstYear: year, lastYear: year });
+  });
+
+  const parts = groups.map(
+    ({ rate, firstYear, lastYear }) => `${formatNumber(rate)} for ${formatYearSpan(firstYear, lastYear)}`,
+  );
+  return `LBP ${formatList(parts)}`;
+}
+
+/** Fills "{name}" placeholders in text from site.json: fillTemplate("{n} lines", { n: 5 }). */
+export function fillTemplate(text, values) {
+  return text.replace(/\{(\w+)\}/g, (match, key) => (key in values ? values[key] : match));
+}

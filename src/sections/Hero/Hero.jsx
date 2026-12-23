@@ -1,29 +1,9 @@
+import { Link } from 'react-router';
 import TopStrip from '../../components/TopStrip.jsx';
+import site from '../../data/site.json' with { type: 'json' };
+import { YEAR_RANGE } from '../../lib/constants.js';
+import { fillSiteText } from '../../lib/templateValues.js';
 import './Hero.css';
-
-const SHORTCUTS = [
-  {
-    href: '/share-change/',
-    title: 'Whose share grew?',
-    text: 'Compare any two years, administration by administration',
-    action: 'Compare',
-    color: '#c25b5b',
-  },
-  {
-    href: '/biggest-lines/',
-    title: 'Which lines are the biggest?',
-    text: 'The fifteen largest lines, ranked, for any year',
-    action: 'Rank',
-    color: '#0c9fc1',
-  },
-  {
-    href: '/every-line/',
-    title: 'Every line, every year',
-    text: 'The full table: 4,291 lines across eight budgets',
-    action: 'Browse',
-    color: '#9a89cf',
-  },
-];
 
 export default function Hero() {
   return (
@@ -33,7 +13,7 @@ export default function Hero() {
       <header className="hero">
         <div className="container hero__content">
           <div>
-            <h1 className="hero__title">Where Lebanon’s public money goes, 2017–2026</h1>
+            <h1 className="hero__title">Where Lebanon’s public money goes, {YEAR_RANGE}</h1>
             <p className="hero__text">
               Four questions about the state budget, each with its own chart, and the full table to
               check them against.
@@ -41,12 +21,12 @@ export default function Hero() {
           </div>
 
           <nav className="hero__shortcuts">
-            {SHORTCUTS.map(({ href, title, text, action, color }) => (
-              <a key={href} className="shortcut" href={href} style={{ '--shortcut-color': color }}>
+            {site.shortcuts.map(({ href, title, text, action, color }) => (
+              <Link key={href} className="shortcut" to={href} style={{ '--shortcut-color': color }}>
                 <span className="shortcut__title">{title}</span>
-                <span className="shortcut__text">{text}</span>
+                <span className="shortcut__text">{fillSiteText(text)}</span>
                 <span className="shortcut__action">{action}</span>
-              </a>
+              </Link>
             ))}
           </nav>
         </div>

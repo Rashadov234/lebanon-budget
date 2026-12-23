@@ -1,0 +1,21 @@
+{
+  "source": {
+    "name": "Gherbal Initiative",
+    "title": "The State Budget",
+    "url": "https://elgherbal.org/en/state-budget",
+    "compiledFrom": "the budget laws in the Official Gazette"
+  },
+  "amountUnitLbp": 1000,
+  "years": [
+    { "year": 2017, "lbpPerUsd": 1500 },
+    { "year": 2018, "lbpPerUsd": 1500 },
+    { "year": 2019, "lbpPerUsd": 1500 },
+    { "year": 2020, "lbpPerUsd": 1500 },
+    { "year": 2022, "lbpPerUsd": 15000 },
+    { "year": 2024, "lbpPerUsd": 89500 },
+    { "year": 2025, "lbpPerUsd": 89500 },
+    { "year": 2026, "lbpPerUsd": 89500 }
+  ],
+  "levels": ["Administration", "Chapter", "Position", "Item", "Paragraph", "Detail"],
+  "spendingTypeLevel": "Item"
+}

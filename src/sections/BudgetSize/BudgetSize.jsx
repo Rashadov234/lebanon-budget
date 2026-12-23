@@ -9,12 +9,12 @@ import {
   USD,
   YEARS,
 } from '../../lib/constants.js';
-import { formatMoney, formatNumber } from '../../lib/format.js';
+import { formatCountWord, formatMoney, formatNumber } from '../../lib/format.js';
 import './BudgetSize.css';
 
 const MAX_BAR_HEIGHT = 170;
 
-/** 2017 to 2026, including the two years that have no budget. */
+/** Every calendar year from the first budget to the latest, including years with no budget. */
 const CALENDAR_YEARS = Array.from(
   { length: YEARS.at(-1) - YEARS[0] + 1 },
   (_, offset) => YEARS[0] + offset,
@@ -27,7 +27,10 @@ const largestUsd = Math.max(...totalsInUsd);
 /** Example: "2026: 21 times the lira of 2017, but 35% of its dollars. ..." */
 function describeYear(yearIndex) {
   if (yearIndex === FIRST_YEAR_INDEX) {
-    return '2017: the first budget in the data. One dollar was counted as LBP 1,500.';
+    return (
+      `${YEARS[FIRST_YEAR_INDEX]}: the first budget in the data. ` +
+      `One dollar was counted as LBP ${formatNumber(LBP_PER_USD[FIRST_YEAR_INDEX])}.`
+    );
   }
 
   const lbpRatio = yearTotals[yearIndex] / yearTotals[FIRST_YEAR_INDEX];
@@ -39,7 +42,7 @@ function describeYear(yearIndex) {
   const rate = formatNumber(LBP_PER_USD[yearIndex]);
 
   return (
-    `${YEARS[yearIndex]}: ${lira} the lira of 2017, ${joiningWord} ` +
+    `${YEARS[yearIndex]}: ${lira} the lira of ${YEARS[FIRST_YEAR_INDEX]}, ${joiningWord} ` +
     `${formatNumber(usdRatio * 100)}% of its dollars. One dollar was counted as LBP ${rate}.`
   );
 }
@@ -56,7 +59,7 @@ export default function BudgetSize() {
   return (
     <section id="howmuch">
       <SectionIntro title="How big is the budget? Far more lira, far fewer dollars">
-        The same eight budgets counted twice. Lira rises above the line, and what it is worth in
+        The same {formatCountWord(YEARS.length)} budgets counted twice. Lira rises above the line, and what it is worth in
         dollars hangs below. Click a year to read it.
       </SectionIntro>
 

@@ -1,14 +1,15 @@
 import { useMemo, useState } from 'react';
 import CurrencySwitch from '../../components/CurrencySwitch.jsx';
 import SectionIntro from '../../components/SectionIntro.jsx';
+import site from '../../data/site.json' with { type: 'json' };
 import YearPicker from '../../components/YearPicker.jsx';
 import { budgetLines, getLineName, getLinePath, toCurrency, yearTotals } from '../../lib/budget.js';
 import { LATEST_YEAR_INDEX, USD, YEARS } from '../../lib/constants.js';
-import { formatMoney, formatNumber, formatShare } from '../../lib/format.js';
+import { formatCountWord, formatMoney, formatNumber, formatShare } from '../../lib/format.js';
 import '../../components/controls.css';
 import './BiggestLines.css';
 
-const LINE_COUNT = 15;
+const LINE_COUNT = site.biggestLines.count;
 
 function getBiggestLines(yearIndex) {
   return [...budgetLines]
@@ -35,7 +36,7 @@ export default function BiggestLines() {
   return (
     <section id="lines">
       <SectionIntro title="Which single lines are the biggest?">
-        The fifteen largest lines take {formatShare(listedTotal / yearTotal)} of the{' '}
+        The {formatCountWord(LINE_COUNT)} largest lines take {formatShare(listedTotal / yearTotal)} of the{' '}
         {YEARS[yearIndex]} budget.
       </SectionIntro>
 

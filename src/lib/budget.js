@@ -3,14 +3,22 @@
  *
  * names.json  [[englishName, arabicName], ...]
  * lines.json  [[6 name positions, 8 amounts], ...]
- *             - the 6 positions point into names.json, one per level (see LEVELS)
- *             - the 8 amounts are in thousands of LBP, one per year (see YEARS)
+ *             - the positions point into names.json, one per level (see LEVELS)
+ *             - the amounts are in units of AMOUNT_UNIT_LBP, one per year (see YEARS)
+ *
+ * Years, rates and levels come from dataset.json, through constants.js.
  */
-import names from '../data/names.json';
-import lines from '../data/lines.json';
-import { LBP, LATEST_YEAR_INDEX, LBP_PER_USD, LEVELS, YEARS } from './constants.js';
-
-const ITEM_LEVEL = LEVELS.indexOf('Item');
+import names from '../data/names.json' with { type: 'json' };
+import lines from '../data/lines.json' with { type: 'json' };
+import {
+  AMOUNT_UNIT_LBP,
+  LBP,
+  LATEST_YEAR_INDEX,
+  LBP_PER_USD,
+  LEVELS,
+  SPENDING_TYPE_LEVEL,
+  YEARS,
+} from './constants.js';
 
 const emptyAmounts = () => YEARS.map(() => 0);
 
@@ -27,7 +35,7 @@ export const budgetLines = lines.map((row, id) => ({
     const [en, ar] = names[nameIndex];
     return { en, ar };
   }),
-  amounts: row.slice(LEVELS.length).map((thousands) => thousands * 1000),
+  amounts: row.slice(LEVELS.length).map((stored) => stored * AMOUNT_UNIT_LBP),
 }));
 
 /** Converts an amount in LBP to the chosen currency, at that year's rate. */
@@ -102,7 +110,7 @@ function listSpendingTypes() {
   const typesByName = new Map();
 
   budgetLines.forEach((line) => {
-    const name = line.levels[ITEM_LEVEL].en;
+    const name = line.levels[SPENDING_TYPE_LEVEL].en;
     if (!name) return;
     if (!typesByName.has(name)) typesByName.set(name, { name, amounts: emptyAmounts() });
     addAmounts(typesByName.get(name).amounts, line.amounts);

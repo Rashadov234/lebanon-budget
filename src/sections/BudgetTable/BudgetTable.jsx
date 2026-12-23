@@ -4,12 +4,12 @@ import SectionIntro from '../../components/SectionIntro.jsx';
 import YearSelect from '../../components/YearSelect.jsx';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue.js';
 import { budgetTree } from '../../lib/budget.js';
-import { LATEST_YEAR_INDEX, LBP, USD } from '../../lib/constants.js';
+import { LATEST_YEAR_INDEX, LBP, USD, YEARS } from '../../lib/constants.js';
 import Breadcrumbs from './Breadcrumbs.jsx';
 import SearchResults, { MAX_RESULTS } from './SearchResults.jsx';
 import TreeTable from './TreeTable.jsx';
 import { NAME_COLUMN, searchLines } from './tableData.js';
-import { formatNumber } from '../../lib/format.js';
+import { formatCountWord, formatNumber } from '../../lib/format.js';
 import './BudgetTable.css';
 
 const DEFAULT_SORT = { column: LATEST_YEAR_INDEX, isDescending: true };
@@ -68,7 +68,7 @@ export default function BudgetTable() {
   return (
     <section id="find">
       <SectionIntro title="Every line, every year">
-        The full budget table, with all eight budgets side by side. Click a line to open what is
+        The full budget table, with all {formatCountWord(YEARS.length)} budgets side by side. Click a line to open what is
         inside it, or a year to sort by it. Search works in English and Arabic.
       </SectionIntro>
 
