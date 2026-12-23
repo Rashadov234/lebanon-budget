@@ -1,0 +1,17 @@
+.top-strip {
+  background: var(--navy);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.top-strip__content {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 5px;
+}
+
+.top-strip a {
+  color: #fff;
+}

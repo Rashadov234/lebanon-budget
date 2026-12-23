@@ -1,0 +1,51 @@
+.back-link {
+  display: inline-block;
+  margin-top: 28px;
+  color: var(--teal-dark);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.back-link + section {
+  padding-top: 16px;
+}
+
+/* Card on the main page that leads to a sub page */
+.page-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f2fafc, #fff 60%);
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 0.2s;
+}
+
+.page-link:hover {
+  box-shadow: var(--glow);
+}
+
+.page-link__text {
+  color: var(--text-body);
+  font-size: 15px;
+}
+
+.page-link__action {
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--gradient-button);
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+}

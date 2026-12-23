@@ -32,14 +32,16 @@ Or, from this folder: `npx vercel`.
 
 ```
 src/
-  main.jsx            Starts the app
-  App.jsx             The order of the sections on the page
+  main.jsx            Starts the main page
+  App.jsx             The order of the sections on the main page
+  biggest-lines.jsx   Starts the sub page at /biggest-lines/ (HTML in biggest-lines/index.html)
+  pages/              Layouts of the sub pages
   data/               The budget data (see below)
   lib/
     constants.js      Years, exchange rates, budget levels
     budget.js         Prepares the data: lines, tree, totals, spending types
     format.js         Turns numbers into text: $1.23B, 27%
-  hooks/              Reusable behaviour (slide animation, delayed search, media queries)
+  hooks/              Reusable behaviour (delayed search, media queries)
   components/         Small parts shared by several sections
   styles/global.css   Colours, base elements, shared classes
   sections/           One folder per section, with its own CSS
@@ -47,7 +49,7 @@ src/
     BudgetSize/       How big is the budget?
     ShareChange/      Whose share grew, and whose shrank?
     BalanceScale/     What does it buy?
-    BiggestLines/     Which single lines are the biggest?
+    BiggestLines/     Which single lines are the biggest? (own page, linked from the main page)
     BudgetTable/      Every line, every year
     Footer/           Source and notes
 ```
