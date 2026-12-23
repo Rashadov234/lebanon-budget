@@ -14,7 +14,8 @@ function getTilt(leftShare, rightShare) {
   return -MAX_TILT * Math.tanh(1.1 * Math.log(leftShare / rightShare));
 }
 
-export default function ScaleDrawing({ leftShare, rightShare, coinsKey }) {
+/** `leftAmount` and `rightAmount` are ready-formatted text, such as "$1.24B". */
+export default function ScaleDrawing({ leftShare, rightShare, leftAmount, rightAmount, coinsKey }) {
   const beamRef = useRef(null);
   const leftPanRef = useRef(null);
   const rightPanRef = useRef(null);
@@ -38,6 +39,7 @@ export default function ScaleDrawing({ leftShare, rightShare, coinsKey }) {
       <Pan
         ref={leftPanRef}
         share={leftShare}
+        amount={leftAmount}
         coinsKey={coinsKey}
         panColor="#0a7f9c"
         coinColor="#0c9fc1"
@@ -45,6 +47,7 @@ export default function ScaleDrawing({ leftShare, rightShare, coinsKey }) {
       <Pan
         ref={rightPanRef}
         share={rightShare}
+        amount={rightAmount}
         coinsKey={coinsKey}
         panColor="#c25b5b"
         coinColor="#df8080"
@@ -54,7 +57,7 @@ export default function ScaleDrawing({ leftShare, rightShare, coinsKey }) {
 }
 
 /** Drawn around its hanging point (0, 0). useBalanceMotion moves it into place. */
-function Pan({ ref, share, coinsKey, panColor, coinColor }) {
+function Pan({ ref, share, amount, coinsKey, panColor, coinColor }) {
   // One coin per 1% of the budget, and at least one if there is any money.
   const coinCount = share > 0 ? Math.max(1, Math.round(share * 100)) : 0;
 
@@ -68,10 +71,10 @@ function Pan({ ref, share, coinsKey, panColor, coinColor }) {
         textAnchor="middle"
         fontFamily="Cairo, sans-serif"
         fontWeight="800"
-        fontSize="24"
+        fontSize="22"
         fill="#fff"
       >
-        {formatShare(share)}
+        {amount} · {formatShare(share)}
       </text>
     </g>
   );

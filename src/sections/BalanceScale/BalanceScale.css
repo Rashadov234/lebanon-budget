@@ -8,6 +8,11 @@
   gap: 8px;
 }
 
+/* The currency switch sits at the end of the preset row */
+.balance__presets .currency-switch {
+  margin-left: auto;
+}
+
 .balance__selects {
   display: grid;
   grid-template-columns: 1fr 1fr;

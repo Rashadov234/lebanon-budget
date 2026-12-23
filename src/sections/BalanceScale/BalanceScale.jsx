@@ -1,9 +1,10 @@
 import { useState } from 'react';
+import CurrencySwitch from '../../components/CurrencySwitch.jsx';
 import SectionIntro from '../../components/SectionIntro.jsx';
 import { useMediaQuery } from '../../hooks/useMediaQuery.js';
-import { spendingTypes, yearTotals } from '../../lib/budget.js';
-import { LATEST_YEAR_INDEX, YEARS } from '../../lib/constants.js';
-import { formatNumber } from '../../lib/format.js';
+import { spendingTypes, toCurrency, yearTotals } from '../../lib/budget.js';
+import { LATEST_YEAR_INDEX, USD, YEARS } from '../../lib/constants.js';
+import { formatMoney, formatNumber } from '../../lib/format.js';
 import ScaleDrawing from './ScaleDrawing.jsx';
 import './BalanceScale.css';
 
@@ -21,31 +22,38 @@ const PRESETS = [
 
 const findType = (name) => spendingTypes.find((type) => type.name === name);
 
-function describeBalance(left, right, yearIndex) {
+/** `formatAmount` turns an amount in LBP into text in the chosen currency. */
+function describeBalance(left, right, yearIndex, formatAmount) {
   const year = YEARS[yearIndex];
   if (left === right) return 'Pick two different kinds of spending.';
 
   const leftAmount = left.amounts[yearIndex];
   const rightAmount = right.amounts[yearIndex];
-  if (leftAmount === rightAmount) return `In ${year}, they weigh the same.`;
+  if (leftAmount === rightAmount) return `In ${year}, they weigh the same: ${formatAmount(leftAmount)} each.`;
 
   const [heavier, lighter] = leftAmount > rightAmount ? [left, right] : [right, left];
-  if (!lighter.amounts[yearIndex]) return `In ${year}, only “${heavier.name}” has money in it.`;
+  const heavierText = `“${heavier.name}” (${formatAmount(heavier.amounts[yearIndex])})`;
+  const lighterText = `“${lighter.name}” (${formatAmount(lighter.amounts[yearIndex])})`;
+  if (!lighter.amounts[yearIndex]) return `In ${year}, only ${heavierText} has money in it.`;
 
   const ratio = heavier.amounts[yearIndex] / lighter.amounts[yearIndex];
-  if (ratio < 1.05) return `In ${year}, the two are almost level.`;
+  if (ratio < 1.05) return `In ${year}, the two are almost level: ${heavierText} and ${lighterText}.`;
 
   const ratioText = formatNumber(ratio, ratio >= 10 ? 0 : 1);
-  return `In ${year}, “${heavier.name}” outweighs “${lighter.name}” ${ratioText} to 1`;
+  return `In ${year}, ${heavierText} outweighs ${lighterText} ${ratioText} to 1`;
 }
 
 export default function BalanceScale() {
   const [leftName, setLeftName] = useState(PRESETS[0].left);
   const [rightName, setRightName] = useState(PRESETS[0].right);
   const [yearIndex, setYearIndex] = useState(LATEST_YEAR_INDEX);
+  const [currency, setCurrency] = useState(USD);
 
   const left = findType(leftName);
   const right = findType(rightName);
+
+  const formatAmount = (amount) =>
+    formatMoney(toCurrency(amount, yearIndex, currency), currency);
 
   function applyPreset(preset) {
     setLeftName(preset.left);
@@ -55,8 +63,8 @@ export default function BalanceScale() {
   return (
     <section id="what">
       <SectionIntro title="What does it buy?">
-        Set two kinds of spending against each other. Every coin is 1% of that year’s budget. Click a
-        year under the scale to tip it.
+        Set two kinds of spending against each other. Each pan shows the amount and its share of that
+        year’s budget, and every coin is 1% of it. Click a year under the scale to tip it.
       </SectionIntro>
 
       <div className="card balance">
@@ -74,6 +82,7 @@ export default function BalanceScale() {
               </button>
             );
           })}
+          <CurrencySwitch value={currency} onChange={setCurrency} />
         </div>
 
         <div className="balance__selects">
@@ -86,10 +95,12 @@ export default function BalanceScale() {
           coinsKey={`${leftName}-${rightName}-${yearIndex}`}
           leftShare={left.amounts[yearIndex] / yearTotals[yearIndex]}
           rightShare={right.amounts[yearIndex] / yearTotals[yearIndex]}
+          leftAmount={formatAmount(left.amounts[yearIndex])}
+          rightAmount={formatAmount(right.amounts[yearIndex])}
         />
 
         <p className="balance__verdict" aria-live="polite">
-          {describeBalance(left, right, yearIndex)}
+          {describeBalance(left, right, yearIndex, formatAmount)}
         </p>
 
         <YearTrack left={left} right={right} selectedYear={yearIndex} onSelect={setYearIndex} />
