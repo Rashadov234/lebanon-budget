@@ -1,157 +1,115 @@
-.mosaic {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  grid-auto-rows: 104px;
-  grid-auto-flow: dense;
-  gap: 10px;
-}
-
-.tile {
-  position: relative;
-  grid-column: span 2;
-  padding: 12px 14px;
-  overflow: hidden;
+.lines-table-wrap {
+  overflow-x: auto;
   border: 1px solid var(--line-strong);
   border-radius: 16px;
   background: #fff;
   box-shadow: var(--shadow);
+}
+
+.lines-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.lines-table th {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-strong);
+  background: #f3f8fa;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 700;
   text-align: left;
-  cursor: pointer;
-  transition: box-shadow 0.2s;
 }
 
-.tile:hover {
-  box-shadow: var(--glow);
+.lines-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
 }
 
-/* Sizes, chosen in tileLayout.js */
-.tile--large {
-  grid-row: span 2;
-  grid-column: span 3;
+.lines-table tbody tr:hover td {
+  background: var(--tint);
 }
 
-.tile--large-full-row {
-  grid-row: span 2;
-  grid-column: 1 / -1;
+.lines-table__rank {
+  width: 40px;
+  padding-left: 16px !important;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-align: right !important;
 }
 
-.tile--medium {
-  grid-row: span 2;
-}
-
-.tile--open {
-  grid-row: span 2;
-  grid-column: 1 / -1;
-}
-
-.tile--remainder {
-  grid-column: span 4;
-}
-
-.tile--remainder-full-row {
-  grid-column: 1 / -1;
-}
-
-.tile--open,
-.tile--remainder,
-.tile--remainder-narrow,
-.tile--remainder-full-row {
-  cursor: default;
-}
-
-/* Contents */
-.tile__fill {
-  position: absolute;
-  inset: auto 0 0;
-  background: linear-gradient(rgb(12 159 193 / 0.1), rgb(12 159 193 / 0.24));
-}
-
-.tile__title {
-  position: relative;
-  display: -webkit-box;
-  overflow: hidden;
+.lines-table__name {
   font-size: 15px;
   font-weight: 700;
   line-height: 1.3;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }
 
-.tile__title button {
-  all: unset;
-  cursor: pointer;
-}
-
-.tile__title button:focus-visible {
-  outline: 2px solid var(--teal);
-}
-
-.tile__subtitle {
-  position: relative;
-  padding-right: 74px;
+.lines-table__path {
+  margin-top: 2px;
   color: var(--text-muted);
   font-size: 13px;
   line-height: 1.35;
 }
 
-.tile__amount {
-  position: absolute;
-  right: 14px;
-  bottom: 8px;
-  font-size: 21px;
+.lines-table__bar-cell {
+  width: 32%;
+  min-width: 140px;
+}
+
+.lines-table__track {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--teal-soft);
+  overflow: hidden;
+}
+
+.lines-table__bar {
+  height: 100%;
+  border-radius: 7px;
+  background: var(--gradient);
+  transition: width 0.3s ease;
+}
+
+.lines-table__num {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.lines-table td.lines-table__num {
+  color: var(--text-body);
+  font-weight: 600;
+}
+
+.lines-table td.lines-table__amount {
+  color: var(--text);
+  font-size: 16px;
   font-weight: 800;
 }
 
-/* Open tile */
-.tile--open .tile__title {
-  padding-right: 56px;
-  font-size: 20px;
-  -webkit-line-clamp: 4;
+.lines-table th:last-child,
+.lines-table td:last-child {
+  padding-right: 16px;
 }
 
-.tile__close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  background: #fff;
-  font-size: 17px;
+.lines-table tfoot td {
+  border-bottom: 0;
+  background: var(--tint);
 }
 
-.tile__details {
-  position: relative;
-  margin-top: 4px;
-}
-
-.tile__arabic {
-  font-size: 15px;
-  text-align: left;
-}
-
-.tile__big-amount {
-  margin: 4px 0;
-  font-size: 30px;
-  font-weight: 800;
-  line-height: 1.1;
-}
-
-/* Small screens: one tile per row */
+/* Small screens: drop the bar column's minimum and tighten spacing */
 @media (max-width: 700px) {
-  .mosaic {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: 118px;
+  .lines-table th,
+  .lines-table td {
+    padding: 8px;
   }
 
-  .tile {
-    grid-row: span 1;
-    grid-column: 1;
+  .lines-table__bar-cell {
+    min-width: 80px;
   }
 
-  .tile--open {
-    grid-row: span 2;
+  .lines-table__name {
+    font-size: 14px;
   }
 }

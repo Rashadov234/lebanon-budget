@@ -1,22 +1,19 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import CurrencySwitch from '../../components/CurrencySwitch.jsx';
 import SectionIntro from '../../components/SectionIntro.jsx';
 import YearPicker from '../../components/YearPicker.jsx';
-import { useSlideAnimation } from '../../hooks/useSlideAnimation.js';
-import { budgetLines, toCurrency, yearTotals } from '../../lib/budget.js';
+import { budgetLines, getLineName, getLinePath, toCurrency, yearTotals } from '../../lib/budget.js';
 import { LATEST_YEAR_INDEX, USD, YEARS } from '../../lib/constants.js';
 import { formatMoney, formatNumber, formatShare } from '../../lib/format.js';
-import LineTile from './LineTile.jsx';
-import { getRemainderSize, getTileSize } from './tileLayout.js';
 import '../../components/controls.css';
 import './BiggestLines.css';
 
-const TILE_COUNT = 15;
+const LINE_COUNT = 15;
 
 function getBiggestLines(yearIndex) {
   return [...budgetLines]
     .sort((a, b) => b.amounts[yearIndex] - a.amounts[yearIndex])
-    .slice(0, TILE_COUNT);
+    .slice(0, LINE_COUNT);
 }
 
 const countFundedLines = (yearIndex) =>
@@ -25,65 +22,85 @@ const countFundedLines = (yearIndex) =>
 export default function BiggestLines() {
   const [yearIndex, setYearIndex] = useState(LATEST_YEAR_INDEX);
   const [currency, setCurrency] = useState(USD);
-  const [openLineId, setOpenLineId] = useState(null);
-
-  const mosaicRef = useRef(null);
-  const rememberPositions = useSlideAnimation(mosaicRef);
 
   const biggestLines = useMemo(() => getBiggestLines(yearIndex), [yearIndex]);
-  const openIndex = biggestLines.findIndex((line) => line.id === openLineId);
 
   const yearTotal = yearTotals[yearIndex];
-  const tilesTotal = biggestLines.reduce((sum, line) => sum + line.amounts[yearIndex], 0);
+  const listedTotal = biggestLines.reduce((sum, line) => sum + line.amounts[yearIndex], 0);
   const largestAmount = biggestLines[0].amounts[yearIndex];
 
   const formatAmount = (amount) =>
     formatMoney(toCurrency(amount, yearIndex, currency), currency);
 
-  function changeYear(nextYearIndex) {
-    rememberPositions();
-    setYearIndex(nextYearIndex);
-  }
-
-  function toggleLine(lineId) {
-    rememberPositions();
-    setOpenLineId(lineId === openLineId ? null : lineId);
-  }
-
   return (
     <section id="lines">
       <SectionIntro title="Which single lines are the biggest?">
-        The fifteen largest lines take {formatShare(tilesTotal / yearTotal)} of the{' '}
-        {YEARS[yearIndex]} budget. Click a tile to see what it belongs to.
+        The fifteen largest lines take {formatShare(listedTotal / yearTotal)} of the{' '}
+        {YEARS[yearIndex]} budget.
       </SectionIntro>
 
       <div className="controls">
-        <YearPicker value={yearIndex} onChange={changeYear} />
+        <YearPicker value={yearIndex} onChange={setYearIndex} />
         <CurrencySwitch value={currency} onChange={setCurrency} />
       </div>
 
-      <div className="mosaic" ref={mosaicRef}>
-        {biggestLines.map((line, index) => (
-          <LineTile
-            key={line.id}
-            line={line}
-            size={getTileSize(index, openIndex)}
-            isOpen={index === openIndex}
-            fillPercent={(line.amounts[yearIndex] / largestAmount) * 100}
-            amount={formatAmount(line.amounts[yearIndex])}
-            shareText={`${formatShare(line.amounts[yearIndex] / yearTotal)} of the ${YEARS[yearIndex]} budget`}
-            onToggle={() => toggleLine(line.id)}
-          />
-        ))}
+      <div className="lines-table-wrap">
+        <table className="lines-table">
+          <thead>
+            <tr>
+              <th className="lines-table__rank">#</th>
+              <th>Line</th>
+              <th className="lines-table__bar-cell">Size</th>
+              <th className="lines-table__num">Amount</th>
+              <th className="lines-table__num">Share</th>
+            </tr>
+          </thead>
 
-        <div className={`tile tile--${getRemainderSize(openIndex)}`} data-slide-id="remainder">
-          <h3 className="tile__title">All the other lines together</h3>
-          <div className="tile__subtitle">
-            {formatNumber(countFundedLines(yearIndex) - TILE_COUNT)} lines with money in{' '}
-            {YEARS[yearIndex]}
-          </div>
-          <span className="tile__amount">{formatAmount(yearTotal - tilesTotal)}</span>
-        </div>
+          <tbody>
+            {biggestLines.map((line, index) => {
+              const amount = line.amounts[yearIndex];
+              const name = getLineName(line);
+              return (
+                <tr key={line.id}>
+                  <td className="lines-table__rank">{index + 1}</td>
+                  <td>
+                    <div className="lines-table__name" title={name.ar}>
+                      {name.en}
+                    </div>
+                    <div className="lines-table__path">{getLinePath(line).join(' › ')}</div>
+                  </td>
+                  <td className="lines-table__bar-cell">
+                    <div className="lines-table__track">
+                      <div
+                        className="lines-table__bar"
+                        style={{ width: `${(amount / largestAmount) * 100}%` }}
+                      />
+                    </div>
+                  </td>
+                  <td className="lines-table__num lines-table__amount">{formatAmount(amount)}</td>
+                  <td className="lines-table__num">{formatShare(amount / yearTotal)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+
+          <tfoot>
+            <tr>
+              <td className="lines-table__rank" />
+              <td colSpan={2}>
+                <div className="lines-table__name">All the other lines together</div>
+                <div className="lines-table__path">
+                  {formatNumber(countFundedLines(yearIndex) - LINE_COUNT)} lines with money in{' '}
+                  {YEARS[yearIndex]}
+                </div>
+              </td>
+              <td className="lines-table__num lines-table__amount">
+                {formatAmount(yearTotal - listedTotal)}
+              </td>
+              <td className="lines-table__num">{formatShare((yearTotal - listedTotal) / yearTotal)}</td>
+            </tr>
+          </tfoot>
+        </table>
       </div>
     </section>
   );
